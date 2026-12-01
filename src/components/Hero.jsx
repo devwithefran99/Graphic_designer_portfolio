@@ -87,7 +87,7 @@ export default function Hero() {
                 HELLO, I&apos;M A CREATIVE DESIGNER
               </p>
 
-              <h1 className="max-w-3xl text-[clamp(3rem,7vw,6rem)] font-black leading-[0.98] tracking-[-0.065em] text-heading">
+              <h3 className="max-w-3xl text-[clamp(3rem,7vw,6rem)] font-black leading-[0.98] tracking-[-0.065em] text-heading">
                 Ideas into
                 <br />
 
@@ -106,7 +106,7 @@ export default function Hero() {
 
                 <br />
                 Experiences.
-              </h1>
+              </h3>
             </motion.div>
 
             {/* Animated role */}

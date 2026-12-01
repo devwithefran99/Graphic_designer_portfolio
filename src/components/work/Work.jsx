@@ -85,14 +85,14 @@ export default function Work() {
               A Curated Collection
             </motion.p>
 
-            <motion.h2
+            <motion.h3
               initial={{ opacity: 0, y: 25 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.7 }}
               className="whitespace-nowrap text-5xl font-black tracking-[-0.065em] text-heading sm:text-6xl lg:text-7xl xl:text-8xl">
   Selected<span className="text-primary"> Works.</span>
-            </motion.h2>
+            </motion.h3>
 
             <motion.p
               initial={{ opacity: 0, y: 15 }}
