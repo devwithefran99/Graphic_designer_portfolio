@@ -1,81 +1,134 @@
-
 "use client";
 
 import { useRef, useState } from "react";
 import {
   motion,
   useScroll,
+  useSpring,
   useMotionValueEvent,
 } from "framer-motion";
 
-const services = [
+/* ------------------------------------------------------------------ *
+ *  ADMIN-READY DATA
+ *  Pass your own list with the `services` prop (from your admin/API).
+ *  Only `title` is required:
+ *
+ *  { category, title, description, tags: [], href }
+ *
+ *  Numbers (01, 02…) and the "/ 04" total are generated automatically,
+ *  so adding or removing a service in admin just works.
+ * ------------------------------------------------------------------ */
+
+const defaultServices = [
   {
-    number: "01",
-    category: "BRAND & IDENTITY",
+    category: "Brand & Identity",
     title: "Brand Identity Design",
     description:
       "Creating unique brand identities that communicate your business values and make your brand memorable.",
     tags: ["Logo Design", "Brand Identity", "Visual Guidelines"],
+    href: "#contact",
   },
   {
-    number: "02",
-    category: "SOCIAL MEDIA DESIGN",
+    category: "Social Media Design",
     title: "Social Media Design",
     description:
       "Designing attractive social media content that captures attention and helps brands connect with their audience.",
     tags: ["Social Posts", "Ad Creatives", "Campaign Design"],
+    href: "#contact",
   },
   {
-    number: "03",
-    category: "UI/UX DESIGN",
+    category: "UI/UX Design",
     title: "UI/UX Design",
     description:
       "Designing clean and user-friendly digital experiences for websites and mobile applications.",
     tags: ["Website UI", "Mobile App UI", "Prototyping"],
+    href: "#contact",
   },
   {
-    number: "04",
-    category: "DIGITAL DESIGN",
+    category: "Digital Design",
     title: "Digital & Web Design",
     description:
       "Turning ideas into modern digital experiences through thoughtful layouts and creative visual solutions.",
     tags: ["Landing Pages", "Web Design", "Creative Assets"],
+    href: "#contact",
   },
 ];
 
-export default function Services() {
+const ease = [0.22, 1, 0.36, 1];
+
+// little "+" registration marks in the card corners
+function Corner({ className }) {
+  return (
+    <span
+      aria-hidden
+      className={`absolute select-none text-[13px] font-light leading-none text-paragraph/40 ${className}`}
+    >
+      +
+    </span>
+  );
+}
+
+export default function Services({ services = defaultServices }) {
   const sectionRef = useRef(null);
   const [activeIndex, setActiveIndex] = useState(0);
+
+  /* normalise whatever comes from admin */
+  const source =
+    Array.isArray(services) && services.length ? services : defaultServices;
+  const items = source.map((s, i) => ({
+    category: s.category || "",
+    title: s.title || "Untitled service",
+    description: s.description || "",
+    tags: Array.isArray(s.tags) ? s.tags : [],
+    href: s.href || "",
+    number: String(i + 1).padStart(2, "0"),
+  }));
+  const total = items.length;
+  const totalLabel = String(total).padStart(2, "0");
 
   const { scrollYProgress } = useScroll({
     target: sectionRef,
     offset: ["start start", "end end"],
   });
+  const progressBar = useSpring(scrollYProgress, { stiffness: 120, damping: 28 });
 
-  useMotionValueEvent(scrollYProgress, "change", (progress) => {
-    const index = Math.min(
-      services.length - 1,
-      Math.floor(progress * services.length)
-    );
-
-    setActiveIndex(index);
+  useMotionValueEvent(scrollYProgress, "change", (p) => {
+    setActiveIndex(Math.min(total - 1, Math.max(0, Math.floor(p * total))));
   });
+
+  /* click an index / dot -> scroll to that card */
+  const goTo = (i) => {
+    const el = sectionRef.current;
+    if (!el) return;
+    const top = el.getBoundingClientRect().top + window.scrollY;
+    const range = el.offsetHeight - window.innerHeight;
+    window.scrollTo({
+      top: top + ((i + 0.5) / total) * range,
+      behavior: "smooth",
+    });
+  };
 
   return (
     <section
       id="services"
       ref={sectionRef}
       className="relative"
-      style={{ height: `${services.length * 100}svh` }}
+      style={{ height: `${total * 100}svh` }}
     >
-      <div className="sticky top-0 flex h-[100svh] items-center overflow-hidden px-4 py-8 sm:px-6 lg:px-8">
-        <div className="mx-auto w-full max-w-7xl">
+      <div className="sticky top-0 flex h-[100svh] items-center overflow-hidden px-4 py-6 sm:px-6 sm:py-8 lg:px-8">
+        {/* ---------- quiet atmosphere ---------- */}
+        <div className="pointer-events-none absolute inset-0 -z-10">
+          <div className="absolute -right-40 top-10 h-96 w-96 rounded-full bg-primary/10 blur-[130px]" />
+          <div className="absolute inset-0 opacity-[0.035] dark:opacity-[0.06] [background-image:linear-gradient(var(--primary)_1px,transparent_1px),linear-gradient(90deg,var(--primary)_1px,transparent_1px)] [background-size:70px_70px] [mask-image:radial-gradient(ellipse_at_center,black_25%,transparent_72%)]" />
+        </div>
 
-          {/* Heading */}
-          <div className="mb-8 flex items-end justify-between">
+        <div className="mx-auto w-full max-w-7xl">
+          {/* ---------- heading ---------- */}
+          <div className="mb-6 flex items-end justify-between sm:mb-8">
             <div>
-              <p className="mb-3 text-xs font-bold uppercase tracking-[3px] text-primary">
-                WHAT I DO
+              <p className="mb-3 flex items-center gap-3 text-xs font-bold uppercase tracking-[3px] text-primary">
+                <span className="h-px w-8 bg-primary" />
+                What I do
               </p>
 
               <h2 className="text-3xl font-black tracking-tight text-heading sm:text-4xl lg:text-5xl">
@@ -88,90 +141,233 @@ export default function Services() {
             </p>
           </div>
 
-          {/* Cards */}
-          <div className="relative h-[420px] sm:h-[390px] lg:h-[360px]">
-            {services.map((service, index) => {
-              const distance = index - activeIndex;
+          <div className="grid gap-0 lg:grid-cols-[230px_1fr] lg:gap-12">
+            {/* ---------- index list (desktop) ---------- */}
+            <nav
+              aria-label="Services index"
+              className="hidden border-t border-line lg:block"
+            >
+              {items.map((service, index) => {
+                const isActive = index === activeIndex;
+                return (
+                  <button
+                    key={`${service.number}-nav`}
+                    type="button"
+                    onClick={() => goTo(index)}
+                    className="group relative flex w-full items-center gap-4 border-b border-line py-4 text-left"
+                  >
+                    {isActive && (
+                      <motion.span
+                        layoutId="services-active"
+                        transition={{ duration: 0.5, ease }}
+                        className="absolute -left-3 top-1/2 h-6 w-[3px] -translate-y-1/2 rounded-full bg-primary"
+                      />
+                    )}
 
-              return (
-                <motion.div
-                  key={service.number}
-                  initial={false}
-                  animate={{
-                    y: distance < 0 ? -100 : distance * 35,
-                    opacity:
-                      distance < 0 ? 0 : distance === 0 ? 1 : 0.35,
-                    scale: distance === 0 ? 1 : 0.98,
-                  }}
-                  transition={{
-                    duration: 0.8,
-                    ease: [0.22, 1, 0.36, 1],
-                  }}
-                  style={{
-                    zIndex: services.length - index,
-                    pointerEvents: distance === 0 ? "auto" : "none",
-                  }}
-                  className="absolute inset-0"
-                >
-                  <div className="flex h-full flex-col justify-between rounded-3xl border border-line bg-card p-6 shadow-xl shadow-black/5 sm:p-10 lg:p-12">
+                    <span
+                      className={`text-xs font-bold tabular-nums transition-colors duration-500 ${
+                        isActive ? "text-primary" : "text-paragraph/40"
+                      }`}
+                    >
+                      {service.number}
+                    </span>
 
-                    <div className="flex items-center justify-between">
-                      <span className="text-xs font-bold tracking-[2px] text-primary">
-                        {service.category}
-                      </span>
+                    <span
+                      className={`text-sm font-semibold transition-all duration-500 ${
+                        isActive
+                          ? "translate-x-1 text-heading"
+                          : "text-paragraph/55 group-hover:text-heading"
+                      }`}
+                    >
+                      {service.title}
+                    </span>
+                  </button>
+                );
+              })}
+            </nav>
 
-                      <span className="text-sm font-bold text-paragraph">
-                        {service.number} / 04
-                      </span>
-                    </div>
+            {/* ---------- stacked cards ---------- */}
+            <div
+              className="relative h-[min(430px,54svh)] sm:h-[400px]"
+              style={{ perspective: 1400 }}
+            >
+              {items.map((service, index) => {
+                const distance = index - activeIndex;
+                const isActive = distance === 0;
 
-                    <div className="max-w-3xl">
-                      <h3 className="text-3xl font-black tracking-tight text-heading sm:text-5xl lg:text-6xl">
-                        {service.title}
-                      </h3>
+                return (
+                  <motion.div
+                    key={`${service.number}-${service.title}`}
+                    initial={false}
+                    animate={{
+                      y: distance < 0 ? -110 : distance * 22,
+                      scale: distance < 0 ? 0.97 : 1 - distance * 0.04,
+                      rotateX: distance < 0 ? 8 : 0,
+                      opacity:
+                        distance < 0
+                          ? 0
+                          : isActive
+                          ? 1
+                          : Math.max(0.2, 0.7 - distance * 0.25),
+                    }}
+                    transition={{ duration: 0.85, ease }}
+                    style={{
+                      zIndex: total - index,
+                      pointerEvents: isActive ? "auto" : "none",
+                      transformOrigin: "50% 0%",
+                    }}
+                    className="absolute inset-0"
+                  >
+                    <div className="relative flex h-full flex-col justify-between overflow-hidden rounded-[1.75rem] border border-line bg-card p-6 shadow-2xl shadow-black/10 sm:p-10 lg:p-12">
+                      {/* soft spotlight */}
+                      <div className="pointer-events-none absolute -right-20 -top-24 h-80 w-80 rounded-full bg-primary/10 blur-3xl" />
 
-                      <p className="mt-5 max-w-xl text-sm leading-7 text-paragraph sm:text-base">
-                        {service.description}
-                      </p>
-                    </div>
+                      {/* active hairline */}
+                      <div className="absolute inset-x-0 top-0 h-px bg-line">
+                        <motion.div
+                          animate={{ width: isActive ? 120 : 0 }}
+                          transition={{ duration: 0.9, delay: isActive ? 0.2 : 0, ease }}
+                          className="h-px bg-primary"
+                        />
+                      </div>
 
-                    <div className="flex flex-wrap gap-2">
-                      {service.tags.map((tag) => (
-                        <span
-                          key={tag}
-                          className="rounded-full border border-line bg-muted px-4 py-2 text-xs font-medium text-paragraph"
-                        >
-                          {tag}
+                      <Corner className="left-3 top-2" />
+                      <Corner className="right-3 top-2" />
+                      <Corner className="bottom-2 left-3" />
+                      <Corner className="bottom-2 right-3" />
+
+                      {/* top row */}
+                      <div className="relative flex items-center justify-between gap-4">
+                        <span className="flex items-center gap-3 text-[10px] font-bold uppercase tracking-[3px] text-paragraph sm:text-xs">
+                          <span className="h-1.5 w-1.5 rounded-full bg-primary" />
+                          {service.category}
                         </span>
-                      ))}
-                    </div>
 
-                  </div>
-                </motion.div>
-              );
-            })}
+                        <span className="text-sm font-bold tabular-nums text-paragraph">
+                          {service.number}{" "}
+                          <span className="text-paragraph/40">/ {totalLabel}</span>
+                        </span>
+                      </div>
+
+                      {/* middle: big number + title/description */}
+                      <div className="relative flex items-end gap-8 lg:gap-12">
+                        <span
+                          aria-hidden
+                          className="hidden select-none bg-gradient-to-b from-heading to-heading/5 bg-clip-text text-[8.5rem] font-black leading-[0.8] tracking-[-0.08em] text-transparent md:block lg:text-[10rem]"
+                        >
+                          {service.number}
+                        </span>
+
+                        <div className="max-w-2xl">
+                          {/* masked line reveal */}
+                          <div className="overflow-hidden pb-1">
+                            <motion.h3
+                              animate={{ y: isActive ? "0%" : "110%" }}
+                              transition={{
+                                duration: 0.85,
+                                delay: isActive ? 0.12 : 0,
+                                ease,
+                              }}
+                              className="text-3xl font-black leading-[1.05] tracking-tight text-heading sm:text-5xl"
+                            >
+                              {service.title}
+                            </motion.h3>
+                          </div>
+
+                          <motion.p
+                            animate={{
+                              opacity: isActive ? 1 : 0,
+                              y: isActive ? 0 : 18,
+                            }}
+                            transition={{
+                              duration: 0.7,
+                              delay: isActive ? 0.26 : 0,
+                              ease,
+                            }}
+                            className="mt-4 max-w-xl text-sm leading-7 text-paragraph sm:mt-5 sm:text-base"
+                          >
+                            {service.description}
+                          </motion.p>
+                        </div>
+                      </div>
+
+                      {/* tags + link */}
+                      <div className="relative flex items-end justify-between gap-4">
+                        <motion.ul
+                          animate={{
+                            opacity: isActive ? 1 : 0,
+                            y: isActive ? 0 : 14,
+                          }}
+                          transition={{
+                            duration: 0.7,
+                            delay: isActive ? 0.36 : 0,
+                            ease,
+                          }}
+                          className="flex flex-wrap gap-x-6 gap-y-2 border-t border-line pt-4 text-[10px] font-semibold uppercase tracking-[2px] text-paragraph sm:text-xs"
+                        >
+                          {service.tags.map((tag) => (
+                            <li key={tag} className="flex items-center gap-2">
+                              <span className="text-primary">+</span>
+                              {tag}
+                            </li>
+                          ))}
+                        </motion.ul>
+
+                        {service.href && (
+                          <a
+                            href={service.href}
+                            aria-label={`Learn more about ${service.title}`}
+                            className="group hidden h-12 w-12 shrink-0 items-center justify-center rounded-full border border-line text-lg text-heading transition-all duration-300 hover:border-primary hover:bg-primary hover:text-white sm:flex"
+                          >
+                            <span className="transition-transform duration-300 group-hover:rotate-45">
+                              ↗
+                            </span>
+                          </a>
+                        )}
+                      </div>
+                    </div>
+                  </motion.div>
+                );
+              })}
+            </div>
           </div>
 
-          {/* Progress */}
-          <div className="mt-7 flex items-center justify-between">
-            <div className="flex gap-2">
-              {services.map((service, index) => (
-                <span
-                  key={service.number}
-                  className={`h-1 rounded-full transition-all duration-500 ${
-                    index === activeIndex
-                      ? "w-10 bg-primary"
-                      : "w-3 bg-primary/20"
-                  }`}
-                />
-              ))}
+          {/* ---------- progress ---------- */}
+          <div className="mt-10 sm:mt-12">
+            <div className="relative h-px w-full bg-line">
+              <motion.div
+                className="absolute inset-y-0 left-0 h-[2px] w-full origin-left -translate-y-px rounded-full bg-primary"
+                style={{ scaleX: progressBar }}
+              />
             </div>
 
-            <span className="text-xs font-bold tracking-widest text-paragraph">
-              {String(activeIndex + 1).padStart(2, "0")} / 04
-            </span>
-          </div>
+            <div className="mt-4 flex items-center justify-between">
+              {/* dots only on small screens (desktop has the index list) */}
+              <div className="flex items-center gap-2 lg:invisible">
+                {items.map((service, index) => (
+                  <button
+                    key={`${service.number}-dot`}
+                    type="button"
+                    onClick={() => goTo(index)}
+                    aria-label={`Go to ${service.title}`}
+                    className="py-2"
+                  >
+                    <span
+                      className={`block h-1 rounded-full transition-all duration-500 ${
+                        index === activeIndex
+                          ? "w-10 bg-primary"
+                          : "w-3 bg-primary/20"
+                      }`}
+                    />
+                  </button>
+                ))}
+              </div>
 
+              <span className="text-xs font-bold tabular-nums tracking-widest text-paragraph">
+                {String(activeIndex + 1).padStart(2, "0")} / {totalLabel}
+              </span>
+            </div>
+          </div>
         </div>
       </div>
     </section>

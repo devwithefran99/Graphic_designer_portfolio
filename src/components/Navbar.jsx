@@ -305,20 +305,6 @@ export default function Navbar() {
 
           {/* Right — status, theme, CTA, menu */}
           <div className="flex flex-1 items-center justify-end gap-2">
-            <div
-              className="
-                mr-1 hidden items-center gap-2 rounded-full border border-line/70
-                bg-muted/60 py-1.5 pl-2.5 pr-3 xl:flex
-              "
-            >
-              <span className="relative flex h-1.5 w-1.5">
-                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-primary opacity-70" />
-                <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-primary shadow-[0_0_10px_var(--primary)]" />
-              </span>
-              <span className="text-[9px] font-bold uppercase tracking-[0.16em] text-paragraph">
-                Open for work
-              </span>
-            </div>
 
             <ThemeToggle />
 
