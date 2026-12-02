@@ -112,10 +112,25 @@ export default function Contact() {
 
     setStatus("sending");
 
-    // Frontend demo — swap this timeout for your API / Formspree / Resend call.
-    await new Promise((resolve) => setTimeout(resolve, 1200));
+    const company = event.currentTarget.elements.company?.value || "";
 
-    setStatus("success");
+    try {
+      const response = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ ...form, projectType, company }),
+      });
+
+      if (!response.ok) {
+        const data = await response.json().catch(() => ({}));
+        throw new Error(data.error || "Could not send your message.");
+      }
+
+      setStatus("success");
+    } catch (error) {
+      setStatus("error");
+      setErrors({ submit: error.message || "Could not send your message." });
+    }
   };
 
   const resetForm = () => {
@@ -433,6 +448,16 @@ export default function Contact() {
 
                   <form onSubmit={handleSubmit} noValidate className="space-y-5">
 
+                    {/* Honeypot — hidden from humans, filled by bots */}
+                    <input
+                      type="text"
+                      name="company"
+                      tabIndex={-1}
+                      autoComplete="off"
+                      aria-hidden="true"
+                      className="hidden"
+                    />
+
                     {/* Name + email */}
                     <div className="grid gap-5 sm:grid-cols-2">
                       <div>
@@ -551,6 +576,15 @@ export default function Contact() {
                         </p>
                       )}
                     </div>
+
+                    {errors.submit && (
+                      <p
+                        role="alert"
+                        className="rounded-xl border border-red-400/30 bg-red-400/10 px-4 py-3 text-sm font-medium text-red-500"
+                      >
+                        {errors.submit}
+                      </p>
+                    )}
 
                     {/* Submit */}
                     <div className="flex flex-col gap-4 pt-1 sm:flex-row sm:items-center">

@@ -1,8 +1,7 @@
 import { Manrope, Sora } from "next/font/google";
 import "./globals.css";
 import Providers from "@/components/Providers";
-import Navbar from "@/components/Navbar";
-import Footer from "@/components/Footer";
+import AppShell from "@/components/AppShell";
 
 const manrope = Manrope({
   variable: "--font-manrope",
@@ -31,11 +30,7 @@ export default function RootLayout({ children }) {
     >
       <body className="flex min-h-full flex-col bg-page text-foreground">
         <Providers>
-          <Navbar />
-          <main id="main" className="flex-1 pt-[84px] sm:pt-[92px]">
-            {children}
-          </main>
-          <Footer />
+          <AppShell>{children}</AppShell>
         </Providers>
       </body>
     </html>

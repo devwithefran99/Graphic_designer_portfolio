@@ -1,0 +1,330 @@
+"use client";
+
+import Image from "next/image";
+import { useRef, useState } from "react";
+import {
+  motion,
+  useAnimationFrame,
+  useInView,
+  useMotionValue,
+  useReducedMotion,
+  useScroll,
+  useSpring,
+  useTransform,
+  useVelocity,
+  wrap,
+} from "framer-motion";
+import { clients as defaultClients } from "@/data/clients";
+
+/* ------------------------------------------------------------------ *
+ *  WORKED WITH
+ *  A continuous, scroll-reactive logo rail — no cards, no grid.
+ *  The rows are pure motion values, so nothing re-renders while it runs.
+ * ------------------------------------------------------------------ */
+
+const ease = [0.22, 1, 0.36, 1];
+
+const header = {
+  hidden: {},
+  show: { transition: { staggerChildren: 0.09, delayChildren: 0.05 } },
+};
+
+const headerItem = {
+  hidden: { opacity: 0, y: 28 },
+  show: { opacity: 1, y: 0, transition: { duration: 0.85, ease } },
+};
+
+/* one logo, no box, no border — just the mark + its name */
+function LogoItem({ client, index }) {
+  const Tag = client.href ? "a" : "div";
+  const linkProps = client.href
+    ? {
+        href: client.href,
+        target: client.href.startsWith("http") ? "_blank" : undefined,
+        rel: client.href.startsWith("http")
+          ? "noopener noreferrer"
+          : undefined,
+      }
+    : {};
+
+  return (
+    <Tag
+      {...linkProps}
+      className="group relative flex w-[148px] shrink-0 flex-col items-center px-2 sm:w-[188px]"
+    >
+      {/* logo */}
+      <div className="relative h-16 w-full sm:h-20">
+        <Image
+          src={client.logo}
+          alt={`${client.name} logo`}
+          fill
+          sizes="(max-width: 640px) 148px, 188px"
+          className="
+            object-contain opacity-60 grayscale
+            transition-[filter,opacity] duration-500 ease-out
+            group-hover:opacity-100 group-hover:grayscale-0
+            dark:opacity-75 dark:brightness-150
+            dark:group-hover:brightness-100
+          "
+          style={{ transform: `scale(${client.scale})` }}
+        />
+      </div>
+
+      {/* name + sector (revealed on hover) */}
+      <div className="mt-2 text-center">
+        <p className="text-[9px] font-bold uppercase tracking-[0.18em] text-paragraph/65 transition-colors duration-500 group-hover:text-heading sm:text-[10px]">
+          {client.name}
+        </p>
+        <p className="mt-1 h-3 text-[8px] font-semibold uppercase tracking-[0.16em] text-primary opacity-0 transition-all duration-500 group-hover:opacity-100">
+          {client.sector}
+        </p>
+      </div>
+
+      {/* tiny index / separator mark */}
+      <span
+        aria-hidden
+        className="absolute -right-px top-8 select-none text-[12px] font-light leading-none text-line transition-colors duration-500 group-hover:text-primary/50 sm:top-10"
+      >
+        +
+      </span>
+
+      <span
+        aria-hidden
+        className="absolute left-0 top-2 text-[8px] font-bold tabular-nums tracking-widest text-paragraph/25"
+      >
+        {String(index + 1).padStart(2, "0")}
+      </span>
+    </Tag>
+  );
+}
+
+/* one endless row */
+function MarqueeRow({ items, direction, baseSpeed, paused, active, reduced }) {
+  const baseX = useMotionValue(0);
+
+  const { scrollY } = useScroll();
+  const scrollVelocity = useVelocity(scrollY);
+  const smoothVelocity = useSpring(scrollVelocity, {
+    damping: 50,
+    stiffness: 400,
+  });
+  const velocityFactor = useTransform(smoothVelocity, [0, 1200], [0, 3], {
+    clamp: false,
+  });
+
+  /* x is a percentage of the doubled track, so one full copy = 50% */
+  const x = useTransform(baseX, (value) => `${wrap(-50, 0, value)}%`);
+
+  const directionRef = useRef(1);
+  const speedRef = useRef(1);
+
+  useAnimationFrame((_, delta) => {
+    if (reduced || !active) return;
+
+    /* ease towards a near-stop while hovering */
+    const target = paused ? 0.06 : 1;
+    speedRef.current += (target - speedRef.current) * 0.07;
+
+    let moveBy = direction * baseSpeed * speedRef.current * (delta / 1000);
+
+    /* page scroll gives the rail a little extra momentum */
+    const velocity = velocityFactor.get();
+    if (velocity < 0) directionRef.current = -1;
+    else if (velocity > 0) directionRef.current = 1;
+
+    moveBy += directionRef.current * moveBy * velocity;
+
+    baseX.set(baseX.get() + moveBy);
+  });
+
+  return (
+    <div
+      className="
+        relative flex h-[132px] items-center overflow-hidden
+        [mask-image:linear-gradient(to_right,transparent,black_7%,black_93%,transparent)]
+        sm:h-[152px]
+      "
+    >
+      <motion.div className="flex w-max will-change-transform" style={{ x }}>
+        {[0, 1].map((copy) => (
+          <div
+            key={copy}
+            aria-hidden={copy === 1 ? true : undefined}
+            className="flex shrink-0 items-center"
+          >
+            {items.map((client, index) => (
+              <LogoItem key={client.id} client={client} index={index} />
+            ))}
+          </div>
+        ))}
+      </motion.div>
+    </div>
+  );
+}
+
+export default function WorkWith({ clients = defaultClients }) {
+  const sectionRef = useRef(null);
+  const isInView = useInView(sectionRef, { margin: "200px" });
+  const reduced = useReducedMotion();
+
+  /* hover anywhere on the rail gently slows both rows */
+  const [paused, setPaused] = useState(false);
+
+  /* normalise whatever the admin sends */
+  const source =
+    Array.isArray(clients) && clients.length ? clients : defaultClients;
+
+  const items = source
+    .filter((client) => client && (client.logo || client.src))
+    .map((client, index) => ({
+      id: client.id ?? `client-${index}`,
+      name: client.name || client.title || `Client ${index + 1}`,
+      sector: client.sector || "",
+      logo: client.logo || client.src,
+      href: client.href || "",
+      scale: Number(client.scale) > 0 ? Number(client.scale) : 1,
+    }));
+
+  const total = items.length;
+  const totalLabel = String(total).padStart(2, "0");
+
+  /* Both rows carry the full roster (in a different order) so the track is
+     always wider than the viewport — no duplicate logo on screen at once. */
+  const topRow = [
+    ...items.filter((_, index) => index % 2 === 0),
+    ...items.filter((_, index) => index % 2 === 1),
+  ];
+  const bottomRow = [
+    ...items.filter((_, index) => index % 2 === 1),
+    ...items.filter((_, index) => index % 2 === 0),
+  ];
+
+  return (
+    <section
+      id="clients"
+      ref={sectionRef}
+      aria-labelledby="clients-heading"
+      className="relative overflow-hidden border-y border-line/70 py-16 sm:py-20 lg:py-24"
+    >
+      {/* ---------- quiet background ---------- */}
+      <div className="pointer-events-none absolute inset-0 -z-10">
+        <div className="absolute -left-40 top-0 h-96 w-96 rounded-full bg-primary/[0.07] blur-[130px]" />
+        <div className="absolute -right-32 bottom-0 h-80 w-80 rounded-full bg-primary/[0.05] blur-[120px]" />
+        <div className="absolute inset-0 opacity-[0.035] dark:opacity-[0.06] [background-image:linear-gradient(var(--primary)_1px,transparent_1px),linear-gradient(90deg,var(--primary)_1px,transparent_1px)] [background-size:72px_72px] [mask-image:radial-gradient(ellipse_at_center,black_20%,transparent_75%)]" />
+      </div>
+
+      {/* ---------- heading ---------- */}
+      <motion.div
+        variants={header}
+        initial="hidden"
+        whileInView="show"
+        viewport={{ once: true, margin: "-80px" }}
+        className="mx-auto max-w-[1450px] px-4 sm:px-6 lg:px-10"
+      >
+        <div className="flex flex-col gap-10 lg:flex-row lg:items-end lg:justify-between">
+          <div>
+            <motion.p
+              variants={headerItem}
+              className="mb-5 flex items-center gap-3 text-[10px] font-bold uppercase tracking-[4px] text-primary sm:text-xs"
+            >
+              <span className="h-px w-8 bg-primary" />
+              Client Roster
+            </motion.p>
+
+            <motion.h2
+              id="clients-heading"
+              variants={headerItem}
+              className="whitespace-nowrap font-display text-4xl font-black tracking-[-0.055em] text-heading sm:text-6xl lg:text-7xl"
+            >
+              Worked<span className="text-primary"> With.</span>
+            </motion.h2>
+          </div>
+
+          <motion.div
+            variants={headerItem}
+            className="flex items-end gap-6 lg:border-l lg:border-line lg:pl-10"
+          >
+            <span className="font-display text-5xl font-black leading-[0.8] tracking-[-0.06em] text-heading sm:text-6xl">
+              {totalLabel}
+              <span className="text-primary">.</span>
+            </span>
+
+            <div className="max-w-[250px] border-l border-line pl-5">
+              <p className="text-[9px] font-bold uppercase tracking-[0.2em] text-primary sm:text-[10px]">
+                Brands &amp; Businesses
+              </p>
+              <p className="mt-2 text-xs leading-6 text-paragraph sm:text-sm">
+                A few of the teams I&apos;ve had the pleasure to design
+                for — across food, property, hospitality and more.
+              </p>
+            </div>
+          </motion.div>
+        </div>
+      </motion.div>
+
+      {/* ---------- rails ---------- */}
+      <div
+        className="relative mt-12 sm:mt-16"
+        onMouseEnter={() => setPaused(true)}
+        onMouseLeave={() => setPaused(false)}
+      >
+        <motion.div
+          initial={{ opacity: 0, x: -70 }}
+          whileInView={{ opacity: 1, x: 0 }}
+          viewport={{ once: true, margin: "-80px" }}
+          transition={{ duration: 1, ease }}
+        >
+          <MarqueeRow
+            items={topRow}
+            direction={1}
+            baseSpeed={1.9}
+            paused={paused}
+            active={isInView}
+            reduced={reduced}
+          />
+        </motion.div>
+
+        <div className="relative mx-auto flex max-w-[1450px] items-center gap-4 px-4 sm:px-6 lg:px-10">
+          <span className="h-px flex-1 bg-line/80" />
+          <span className="text-[8px] font-bold uppercase tracking-[0.3em] text-paragraph/40">
+            Selected Collaborations
+          </span>
+          <span className="h-px flex-1 bg-line/80" />
+        </div>
+
+        <motion.div
+          initial={{ opacity: 0, x: 70 }}
+          whileInView={{ opacity: 1, x: 0 }}
+          viewport={{ once: true, margin: "-80px" }}
+          transition={{ duration: 1, ease, delay: 0.08 }}
+        >
+          <MarqueeRow
+            items={bottomRow}
+            direction={-1}
+            baseSpeed={1.55}
+            paused={paused}
+            active={isInView}
+            reduced={reduced}
+          />
+        </motion.div>
+      </div>
+
+      {/* ---------- footnote ---------- */}
+      <div className="mx-auto mt-10 flex max-w-[1450px] flex-col items-start justify-between gap-4 px-4 sm:mt-12 sm:flex-row sm:items-center sm:px-6 lg:px-10">
+        <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-paragraph/45">
+          Hover to take a closer look
+        </p>
+
+        <a
+          href="#contact"
+          className="group flex items-center gap-3 text-sm font-bold text-primary"
+        >
+          Let&apos;s add yours
+          <span className="transition-transform duration-300 group-hover:translate-x-2">
+            →
+          </span>
+        </a>
+      </div>
+    </section>
+  );
+}
