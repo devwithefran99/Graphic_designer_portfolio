@@ -133,7 +133,7 @@ export default function Work({
   return (
     <section
       id="projects"
-      className="relative overflow-hidden px-4 py-12 sm:px-6 lg:px-10 lg:py-20"
+      className="relative overflow-hidden px-4 py-12 sm:px-6 lg:px-8 lg:py-16"
     >
       {/* ---------- atmosphere ---------- */}
       <div className="pointer-events-none absolute inset-0 -z-10">
@@ -142,15 +142,15 @@ export default function Work({
         <div className="absolute inset-0 opacity-[0.03] dark:opacity-[0.05] [background-image:linear-gradient(var(--primary)_1px,transparent_1px),linear-gradient(90deg,var(--primary)_1px,transparent_1px)] [background-size:80px_80px] [mask-image:radial-gradient(ellipse_at_top,black_20%,transparent_70%)]" />
       </div>
 
-      <div className="mx-auto max-w-[1350px]">
+      <div className="mx-auto max-w-7xl">
         {/* ---------- heading ---------- */}
-        <div className="mb-12 flex flex-col justify-between gap-7 lg:mb-14 lg:flex-row lg:items-end">
+        <div className="mb-8 flex flex-col justify-between gap-7 lg:mb-10 lg:flex-row lg:items-end">
           <div className="max-w-3xl">
             <motion.p
               initial={{ opacity: 0, y: 15 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              className="mb-5 flex items-center gap-3 text-xs font-bold uppercase tracking-[4px] text-primary"
+              className="mb-4 flex items-center gap-3 text-xs font-bold uppercase tracking-[4px] text-primary"
             >
               <span className="h-px w-8 bg-primary" />
               A Curated Collection
@@ -192,7 +192,7 @@ export default function Work({
         </div>
 
         {/* ---------- filter (sliding pill) ---------- */}
-        <div className="mb-12 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+        <div className="mb-8 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
           <div
             role="tablist"
             className="-mx-4 overflow-x-auto px-4 [scrollbar-width:none] sm:mx-0 sm:px-0 [&::-webkit-scrollbar]:hidden"
@@ -264,7 +264,7 @@ export default function Work({
 
         {/* ---------- see more / show less ---------- */}
         {(hasMore || expanded) && (
-          <div className="mt-12 flex justify-center lg:mt-2">
+          <div className="mt-10 flex justify-center lg:mt-2">
             <motion.button
               type="button"
               onClick={() => setExpanded((value) => !value)}

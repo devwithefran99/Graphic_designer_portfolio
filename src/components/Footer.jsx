@@ -78,10 +78,11 @@ export default function Footer({
       {/* Top accent */}
       <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-primary/50 to-transparent" />
 
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div className="px-4 sm:px-6 lg:px-8">
+        <div className="mx-auto max-w-7xl">
 
         {/* ================= CTA BAND ================= */}
-        <div className="flex flex-col gap-9 border-b border-line/70 py-14 sm:py-16 lg:flex-row lg:items-end lg:justify-between lg:py-20">
+        <div className="flex flex-col gap-9 border-b border-line/70 py-12 lg:flex-row lg:items-end lg:justify-between lg:py-16">
 
           <motion.div
             initial="hidden"
@@ -129,7 +130,7 @@ export default function Footer({
         </div>
 
         {/* ================= MAIN GRID ================= */}
-        <div className="grid grid-cols-1 gap-10 py-12 sm:grid-cols-2 lg:grid-cols-[1.6fr_0.8fr_0.8fr_1.15fr] lg:gap-10 lg:py-16">
+        <div className="grid grid-cols-1 gap-10 py-10 sm:grid-cols-2 lg:grid-cols-[1.6fr_0.8fr_0.8fr_1.15fr] lg:gap-10 lg:py-12">
 
           {/* Brand */}
           <motion.div
@@ -303,11 +304,13 @@ export default function Footer({
             EKRAM<span className="text-primary/[0.14]">.</span>
           </motion.p>
         </div>
+        </div>
       </div>
 
       {/* ================= BOTTOM BAR ================= */}
       <div className="relative border-t border-line/70 bg-page/60 backdrop-blur-sm">
-        <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 px-4 py-6 sm:flex-row sm:px-6 lg:px-8">
+        <div className="px-4 sm:px-6 lg:px-8">
+          <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 py-6 sm:flex-row">
 
           <p className="text-xs text-paragraph/60">
             © 2026 Ekram Hossen. All rights reserved.
@@ -319,7 +322,7 @@ export default function Footer({
                 <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-primary opacity-70" />
                 <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-primary" />
               </span>
-              Chattogram · GMT+6
+              {LOCATION.split(",")[0].trim()} · GMT+6
             </span>
 
             <span className="hidden h-4 w-px bg-line sm:block" />
@@ -339,6 +342,7 @@ export default function Footer({
               />
             </a>
           </div>
+        </div>
         </div>
       </div>
     </footer>

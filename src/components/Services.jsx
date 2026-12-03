@@ -130,7 +130,7 @@ export default function Services({ services }) {
           {/* ---------- heading ---------- */}
           <div className="mb-6 flex items-end justify-between sm:mb-8">
             <div>
-              <p className="mb-3 flex items-center gap-3 text-xs font-bold uppercase tracking-[3px] text-primary">
+              <p className="mb-4 flex items-center gap-3 text-xs font-bold uppercase tracking-[4px] text-primary">
                 <span className="h-px w-8 bg-primary" />
                 What I do
               </p>

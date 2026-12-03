@@ -42,7 +42,7 @@ export async function changeEmail(previousState, formData) {
   const newEmail = normalizeEmail(formData.get("email"));
   const password = String(formData.get("password") || "");
 
-  if (!EMAIL_RE.test(newEmail)) {
+  if (!EMAIL_RE.test(newEmail) || newEmail.length > 160) {
     return { error: "Please enter a valid email address." };
   }
 
@@ -100,8 +100,16 @@ export async function changePassword(previousState, formData) {
     return { error: "Enter your current password." };
   }
 
+  if (currentPassword.length > 128) {
+    return { error: "Current password is incorrect." };
+  }
+
   if (newPassword.length < 10) {
     return { error: "The new password must be at least 10 characters." };
+  }
+
+  if (newPassword.length > 128) {
+    return { error: "The new password must be 128 characters or fewer." };
   }
 
   if (newPassword !== confirmPassword) {
@@ -157,7 +165,7 @@ export async function saveSiteSettings(previousState, formData) {
   const seoTitle = text(formData, "seoTitle", 120);
   const seoDescription = text(formData, "seoDescription", 320);
 
-  if (!EMAIL_RE.test(contactEmail)) {
+  if (!EMAIL_RE.test(contactEmail) || contactEmail.length > 160) {
     return { error: "Please enter a valid contact email address." };
   }
 

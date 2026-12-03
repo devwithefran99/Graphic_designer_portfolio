@@ -3,8 +3,9 @@
 import { usePathname } from "next/navigation";
 import Navbar from "./Navbar";
 import Footer from "./Footer";
+import MobileBottomNav from "./MobileBottomNav";
 
-export default function AppShell({ children, settings }) {
+export default function AppShell({ children }) {
   const pathname = usePathname();
   const isAdmin = pathname?.startsWith("/admin");
 
@@ -14,14 +15,15 @@ export default function AppShell({ children, settings }) {
 
   return (
     <>
-      <Navbar location={settings?.location} />
+      <Navbar />
       <main id="main" className="flex-1 pt-[84px] sm:pt-[92px]">
         {children}
       </main>
-      <Footer
-        contactEmail={settings?.contactEmail}
-        location={settings?.location}
-      />
+      <Footer />
+
+      {/* spacer so the fixed bottom nav never hides the footer */}
+      <div className="h-24" aria-hidden />
+      <MobileBottomNav />
     </>
   );
 }

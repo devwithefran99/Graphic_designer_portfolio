@@ -32,7 +32,7 @@ export default function About({
   return (
     <section
       id="about"
-      className="px-4 py-20 sm:px-6 lg:px-8 lg:py-28"
+      className="px-4 py-12 sm:px-6 lg:px-8 lg:py-16"
     >
       <div className="mx-auto grid max-w-7xl grid-cols-1 gap-5 lg:grid-cols-2">
 

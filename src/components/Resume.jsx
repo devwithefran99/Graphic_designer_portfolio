@@ -234,7 +234,7 @@ function Timeline({ items }) {
 
   if (!items.length) {
     return (
-      <p className="py-16 text-center text-sm text-paragraph">
+      <p className="py-12 text-center text-sm text-paragraph">
         Nothing here yet.
       </p>
     );
@@ -297,7 +297,7 @@ export default function EducationExperience({
   return (
     <section
       id="experience"
-      className="relative isolate overflow-hidden px-4 py-20 sm:px-6 lg:px-8 lg:py-28"
+      className="relative isolate overflow-hidden px-4 py-12 sm:px-6 lg:px-8 lg:py-16"
     >
       {/* ---------- atmosphere ---------- */}
       <div className="pointer-events-none absolute inset-0 -z-10">
@@ -310,17 +310,17 @@ export default function EducationExperience({
         </div>
       </div>
 
-      <div className="mx-auto max-w-6xl">
+      <div className="mx-auto max-w-7xl">
         {/* ---------- intro ---------- */}
         <motion.div
           initial={{ opacity: 0, y: 24 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.7, ease }}
-          className="mb-10 flex flex-col items-start justify-between gap-8 lg:mb-14 lg:flex-row lg:items-end"
+          className="mb-8 flex flex-col items-start justify-between gap-8 lg:mb-10 lg:flex-row lg:items-end"
         >
           <div>
-            <p className="mb-3 flex items-center gap-3 text-xs font-bold uppercase tracking-[4px] text-primary">
+            <p className="mb-4 flex items-center gap-3 text-xs font-bold uppercase tracking-[4px] text-primary">
               <span className="h-px w-8 bg-primary" />
               My journey
             </p>

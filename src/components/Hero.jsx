@@ -246,13 +246,13 @@ export default function Hero() {
         initial={{ opacity: 0, y: -20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.8, delay: 0.1, ease }}
-        className="relative z-40 mx-auto flex w-full max-w-[90rem] items-center justify-between gap-4 text-[10px] font-semibold uppercase tracking-[3px] text-paragraph/70"
+        className="relative z-40 mx-auto flex w-full max-w-7xl items-center justify-between gap-4 text-[10px] font-semibold uppercase tracking-[3px] text-paragraph/70"
       >
        
       </motion.div>
 
       {/* ---------- 3D STAGE ---------- */}
-      <div className="relative mx-auto w-full max-w-[90rem] flex-1">
+      <div className="relative mx-auto w-full max-w-7xl flex-1">
         <motion.div
           style={{ y: stageY, scale: stageScale, perspective: 1300 }}
           className="relative mx-auto h-[58svh] min-h-[420px] w-full max-w-6xl sm:h-[68vh] sm:min-h-[460px] lg:h-[78vh] lg:max-h-[820px]"

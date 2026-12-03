@@ -159,7 +159,7 @@ export default function Contact({
   return (
     <section
       id="contact"
-      className="relative isolate overflow-hidden px-4 py-20 sm:px-6 lg:px-8 lg:py-28"
+      className="relative isolate overflow-hidden px-4 py-12 sm:px-6 lg:px-8 lg:py-16"
     >
       {/* Background decoration */}
       <div className="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
@@ -178,10 +178,11 @@ export default function Contact({
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.3 }}
           transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-          className="mb-12 flex flex-col justify-between gap-6 lg:mb-16 lg:flex-row lg:items-end"
+          className="mb-8 flex flex-col justify-between gap-6 lg:mb-10 lg:flex-row lg:items-end"
         >
           <div>
-            <p className="mb-4 text-xs font-bold uppercase tracking-[4px] text-primary">
+            <p className="mb-4 flex items-center gap-3 text-xs font-bold uppercase tracking-[4px] text-primary">
+              <span className="h-px w-8 bg-primary" />
               GET IN TOUCH
             </p>
 

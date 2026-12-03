@@ -227,7 +227,7 @@ export default function WorkWith({ clients }) {
       id="clients"
       ref={sectionRef}
       aria-labelledby="clients-heading"
-      className="relative overflow-hidden border-y border-line/70 py-16 sm:py-20 lg:py-24"
+      className="relative overflow-hidden border-y border-line/70 py-12 lg:py-16"
     >
       {/* ---------- quiet background ---------- */}
       <div className="pointer-events-none absolute inset-0 -z-10">
@@ -237,18 +237,19 @@ export default function WorkWith({ clients }) {
       </div>
 
       {/* ---------- heading ---------- */}
+      <div className="px-4 sm:px-6 lg:px-8">
       <motion.div
         variants={header}
         initial="hidden"
         whileInView="show"
         viewport={{ once: true, margin: "-80px" }}
-        className="mx-auto max-w-[1450px] px-4 sm:px-6 lg:px-10"
+        className="mx-auto max-w-7xl"
       >
         <div className="flex flex-col gap-10 lg:flex-row lg:items-end lg:justify-between">
           <div>
             <motion.p
               variants={headerItem}
-              className="mb-5 flex items-center gap-3 text-[10px] font-bold uppercase tracking-[4px] text-primary sm:text-xs"
+              className="mb-4 flex items-center gap-3 text-xs font-bold uppercase tracking-[4px] text-primary"
             >
               <span className="h-px w-8 bg-primary" />
               Client Roster
@@ -283,11 +284,12 @@ export default function WorkWith({ clients }) {
             </div>
           </motion.div>
         </div>
-      </motion.div>
+        </motion.div>
+      </div>
 
       {/* ---------- rails ---------- */}
       <div
-        className="relative mt-12 sm:mt-16"
+        className="relative mt-8 lg:mt-10"
         onMouseEnter={() => setPaused(true)}
         onMouseLeave={() => setPaused(false)}
       >
@@ -310,12 +312,14 @@ export default function WorkWith({ clients }) {
         )}
 
         {topRow.length > 0 && bottomRow.length > 0 && (
-          <div className="relative mx-auto flex max-w-[1450px] items-center gap-4 px-4 sm:px-6 lg:px-10">
-            <span className="h-px flex-1 bg-line/80" />
-            <span className="text-[8px] font-bold uppercase tracking-[0.3em] text-paragraph/40">
-              Selected Collaborations
-            </span>
-            <span className="h-px flex-1 bg-line/80" />
+          <div className="px-4 sm:px-6 lg:px-8">
+            <div className="relative mx-auto flex max-w-7xl items-center gap-4">
+              <span className="h-px flex-1 bg-line/80" />
+              <span className="text-[8px] font-bold uppercase tracking-[0.3em] text-paragraph/40">
+                Selected Collaborations
+              </span>
+              <span className="h-px flex-1 bg-line/80" />
+            </div>
           </div>
         )}
 
@@ -339,20 +343,22 @@ export default function WorkWith({ clients }) {
       </div>
 
       {/* ---------- footnote ---------- */}
-      <div className="mx-auto mt-10 flex max-w-[1450px] flex-col items-start justify-between gap-4 px-4 sm:mt-12 sm:flex-row sm:items-center sm:px-6 lg:px-10">
-        <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-paragraph/45">
-          Hover to take a closer look
-        </p>
+      <div className="mt-8 px-4 sm:mt-10 sm:px-6 lg:px-8">
+        <div className="mx-auto flex max-w-7xl flex-col items-start justify-between gap-4 sm:flex-row sm:items-center">
+          <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-paragraph/45">
+            Hover to take a closer look
+          </p>
 
-        <a
-          href="#contact"
-          className="group flex items-center gap-3 text-sm font-bold text-primary"
-        >
-          Let&apos;s add yours
-          <span className="transition-transform duration-300 group-hover:translate-x-2">
-            →
-          </span>
-        </a>
+          <a
+            href="#contact"
+            className="group flex items-center gap-3 text-sm font-bold text-primary"
+          >
+            Let&apos;s add yours
+            <span className="transition-transform duration-300 group-hover:translate-x-2">
+              →
+            </span>
+          </a>
+        </div>
       </div>
     </section>
   );
