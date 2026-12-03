@@ -8,7 +8,7 @@ export const metadata = {
 
 export default function NewProjectPage() {
   return (
-    <div className="mx-auto max-w-3xl space-y-6">
+    <div className="mx-auto max-w-6xl space-y-6">
       <Link
         href="/admin/projects"
         className="inline-flex items-center gap-2 text-sm font-semibold text-paragraph hover:text-primary"
@@ -22,13 +22,12 @@ export default function NewProjectPage() {
           New project
         </h1>
         <p className="mt-1 text-sm text-paragraph">
-          Drafts stay hidden on the public site until published.
+          Add a title, pick a category and upload your images. Turn off
+          &ldquo;Published&rdquo; to keep it as a draft.
         </p>
       </div>
 
-      <div className="rounded-2xl border border-line bg-card p-5 sm:p-7">
-        <ProjectForm />
-      </div>
+      <ProjectForm />
     </div>
   );
 }

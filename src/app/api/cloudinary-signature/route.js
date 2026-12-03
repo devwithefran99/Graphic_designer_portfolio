@@ -9,12 +9,23 @@ cloudinary.config({
   api_secret: process.env.CLOUDINARY_API_SECRET,
 });
 
-export async function POST() {
+// Folders the dashboard is allowed to upload into.
+const ALLOWED_FOLDERS = new Set(["portfolio/projects", "portfolio/clients"]);
+
+export async function POST(request) {
   try {
     await requireAdmin();
 
+    let folder = "portfolio/projects";
+
+    try {
+      const body = await request.json();
+      if (ALLOWED_FOLDERS.has(body?.folder)) folder = body.folder;
+    } catch {
+      // Older forms post no body — keep the default folder.
+    }
+
     const timestamp = Math.round(Date.now() / 1000);
-    const folder = "portfolio/projects";
 
     const signature = cloudinary.utils.api_sign_request(
       { timestamp, folder },

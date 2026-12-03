@@ -13,10 +13,10 @@ import {
 import { FaBehance, FaDribbble, FaLinkedinIn } from "react-icons/fa6";
 
 /* ------------------------------------------------------------------ */
-/*  Contact config — edit these values, the UI updates automatically  */
+/*  Contact config — defaults, overridden from dashboard settings     */
 /* ------------------------------------------------------------------ */
-const EMAIL = "ekramhusain60@gmail.com";
-const LOCATION = "Chattogram, Bangladesh";
+const DEFAULT_EMAIL = "ekramhusain60@gmail.com";
+const DEFAULT_LOCATION = "Chattogram, Bangladesh";
 
 const socials = [
   { name: "Behance", href: "https://behance.net", Icon: FaBehance },
@@ -64,7 +64,13 @@ function validate(values) {
   return next;
 }
 
-export default function Contact() {
+export default function Contact({
+  contactEmail = DEFAULT_EMAIL,
+  location = DEFAULT_LOCATION,
+}) {
+  const EMAIL = contactEmail;
+  const LOCATION = location;
+
   const [form, setForm] = useState(emptyForm);
   const [projectType, setProjectType] = useState(projectTypes[0]);
   const [errors, setErrors] = useState({});

@@ -304,7 +304,7 @@ export default function Hero() {
               className="relative h-full w-full [mask-image:radial-gradient(ellipse_72%_78%_at_50%_46%,black_52%,transparent_100%)] [-webkit-mask-image:radial-gradient(ellipse_72%_78%_at_50%_46%,black_52%,transparent_100%)]"
             >
               <Image
-                src="/Image/hero_image.png"
+                src="/Image/hero_image.webp"
                 alt="Creative Graphic and UI UX Designer"
                 fill
                 priority

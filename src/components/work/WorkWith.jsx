@@ -99,8 +99,27 @@ function LogoItem({ client, index }) {
 }
 
 /* one endless row */
+const MIN_TRACK_PX = 2600; // repeat the set until one copy is wider than a big screen
+const ITEM_PX = 188;
+const MAX_REPEAT = 12;
+
 function MarqueeRow({ items, direction, baseSpeed, paused, active, reduced }) {
   const baseX = useMotionValue(0);
+
+  /* A row may only have a few logos; repeat the set so the marquee never
+     shows a gap at the end of the track on wide screens. */
+  const repeat = Math.min(
+    MAX_REPEAT,
+    Math.max(
+      1,
+      Math.ceil(MIN_TRACK_PX / Math.max(1, items.length * ITEM_PX))
+    )
+  );
+
+  const track = [];
+  for (let copy = 0; copy < repeat; copy += 1) {
+    track.push(...items);
+  }
 
   const { scrollY } = useScroll();
   const scrollVelocity = useVelocity(scrollY);
@@ -152,8 +171,12 @@ function MarqueeRow({ items, direction, baseSpeed, paused, active, reduced }) {
             aria-hidden={copy === 1 ? true : undefined}
             className="flex shrink-0 items-center"
           >
-            {items.map((client, index) => (
-              <LogoItem key={client.id} client={client} index={index} />
+            {track.map((client, index) => (
+              <LogoItem
+                key={`${copy}-${index}`}
+                client={client}
+                index={index % items.length}
+              />
             ))}
           </div>
         ))}
@@ -162,7 +185,7 @@ function MarqueeRow({ items, direction, baseSpeed, paused, active, reduced }) {
   );
 }
 
-export default function WorkWith({ clients = defaultClients }) {
+export default function WorkWith({ clients }) {
   const sectionRef = useRef(null);
   const isInView = useInView(sectionRef, { margin: "200px" });
   const reduced = useReducedMotion();
@@ -171,8 +194,7 @@ export default function WorkWith({ clients = defaultClients }) {
   const [paused, setPaused] = useState(false);
 
   /* normalise whatever the admin sends */
-  const source =
-    Array.isArray(clients) && clients.length ? clients : defaultClients;
+  const source = Array.isArray(clients) ? clients : defaultClients;
 
   const items = source
     .filter((client) => client && (client.logo || client.src))
@@ -183,21 +205,22 @@ export default function WorkWith({ clients = defaultClients }) {
       logo: client.logo || client.src,
       href: client.href || "",
       scale: Number(client.scale) > 0 ? Number(client.scale) : 1,
+      row:
+        Number(client.row) === 1 || Number(client.row) === 2
+          ? Number(client.row)
+          : index % 2 === 0
+            ? 1
+            : 2,
     }));
+
+  if (!items.length) return null;
 
   const total = items.length;
   const totalLabel = String(total).padStart(2, "0");
 
-  /* Both rows carry the full roster (in a different order) so the track is
-     always wider than the viewport — no duplicate logo on screen at once. */
-  const topRow = [
-    ...items.filter((_, index) => index % 2 === 0),
-    ...items.filter((_, index) => index % 2 === 1),
-  ];
-  const bottomRow = [
-    ...items.filter((_, index) => index % 2 === 1),
-    ...items.filter((_, index) => index % 2 === 0),
-  ];
+  /* The dashboard assigns each logo to the top or bottom marquee. */
+  const topRow = items.filter((client) => client.row === 1);
+  const bottomRow = items.filter((client) => client.row === 2);
 
   return (
     <section
@@ -268,45 +291,51 @@ export default function WorkWith({ clients = defaultClients }) {
         onMouseEnter={() => setPaused(true)}
         onMouseLeave={() => setPaused(false)}
       >
-        <motion.div
-          initial={{ opacity: 0, x: -70 }}
-          whileInView={{ opacity: 1, x: 0 }}
-          viewport={{ once: true, margin: "-80px" }}
-          transition={{ duration: 1, ease }}
-        >
-          <MarqueeRow
-            items={topRow}
-            direction={1}
-            baseSpeed={1.9}
-            paused={paused}
-            active={isInView}
-            reduced={reduced}
-          />
-        </motion.div>
+        {topRow.length > 0 && (
+          <motion.div
+            initial={{ opacity: 0, x: -70 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true, margin: "-80px" }}
+            transition={{ duration: 1, ease }}
+          >
+            <MarqueeRow
+              items={topRow}
+              direction={1}
+              baseSpeed={1.9}
+              paused={paused}
+              active={isInView}
+              reduced={reduced}
+            />
+          </motion.div>
+        )}
 
-        <div className="relative mx-auto flex max-w-[1450px] items-center gap-4 px-4 sm:px-6 lg:px-10">
-          <span className="h-px flex-1 bg-line/80" />
-          <span className="text-[8px] font-bold uppercase tracking-[0.3em] text-paragraph/40">
-            Selected Collaborations
-          </span>
-          <span className="h-px flex-1 bg-line/80" />
-        </div>
+        {topRow.length > 0 && bottomRow.length > 0 && (
+          <div className="relative mx-auto flex max-w-[1450px] items-center gap-4 px-4 sm:px-6 lg:px-10">
+            <span className="h-px flex-1 bg-line/80" />
+            <span className="text-[8px] font-bold uppercase tracking-[0.3em] text-paragraph/40">
+              Selected Collaborations
+            </span>
+            <span className="h-px flex-1 bg-line/80" />
+          </div>
+        )}
 
-        <motion.div
-          initial={{ opacity: 0, x: 70 }}
-          whileInView={{ opacity: 1, x: 0 }}
-          viewport={{ once: true, margin: "-80px" }}
-          transition={{ duration: 1, ease, delay: 0.08 }}
-        >
-          <MarqueeRow
-            items={bottomRow}
-            direction={-1}
-            baseSpeed={1.55}
-            paused={paused}
-            active={isInView}
-            reduced={reduced}
-          />
-        </motion.div>
+        {bottomRow.length > 0 && (
+          <motion.div
+            initial={{ opacity: 0, x: 70 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true, margin: "-80px" }}
+            transition={{ duration: 1, ease, delay: 0.08 }}
+          >
+            <MarqueeRow
+              items={bottomRow}
+              direction={-1}
+              baseSpeed={1.55}
+              paused={paused}
+              active={isInView}
+              reduced={reduced}
+            />
+          </motion.div>
+        )}
       </div>
 
       {/* ---------- footnote ---------- */}

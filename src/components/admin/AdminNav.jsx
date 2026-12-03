@@ -5,14 +5,20 @@ import { usePathname } from "next/navigation";
 import {
   FiGrid,
   FiFolder,
+  FiUsers,
+  FiBriefcase,
   FiInbox,
+  FiSettings,
   FiExternalLink,
 } from "react-icons/fi";
 
 const links = [
   { href: "/admin", label: "Overview", Icon: FiGrid },
   { href: "/admin/projects", label: "Projects", Icon: FiFolder },
+  { href: "/admin/clients", label: "Clients", Icon: FiUsers },
+  { href: "/admin/services", label: "Services", Icon: FiBriefcase },
   { href: "/admin/messages", label: "Messages", Icon: FiInbox },
+  { href: "/admin/settings", label: "Settings", Icon: FiSettings },
 ];
 
 export default function AdminNav() {

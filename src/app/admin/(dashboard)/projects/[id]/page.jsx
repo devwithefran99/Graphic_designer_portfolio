@@ -17,7 +17,7 @@ export default async function EditProjectPage({ params }) {
   }
 
   return (
-    <div className="mx-auto max-w-3xl space-y-6">
+    <div className="mx-auto max-w-6xl space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <Link
           href="/admin/projects"
@@ -44,9 +44,8 @@ export default async function EditProjectPage({ params }) {
         <p className="mt-1 text-sm text-paragraph">{project.title}</p>
       </div>
 
-      <div className="rounded-2xl border border-line bg-card p-5 sm:p-7">
-        <ProjectForm project={project} />
-      </div>
+      {/* key = fresh form state if you open a different project */}
+      <ProjectForm key={project.id} project={project} />
     </div>
   );
 }

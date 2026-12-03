@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { useTheme } from "next-themes";
+import { useTheme } from "@/components/Providers";
 import {
   FiArrowUpRight,
   FiDownload,
@@ -117,7 +117,7 @@ function ThemeToggle({ className = "" }) {
 /* ------------------------------------------------------------------ */
 /*  Navbar                                                            */
 /* ------------------------------------------------------------------ */
-export default function Navbar() {
+export default function Navbar({ location }) {
   const [isOpen, setIsOpen] = useState(false);
   const [active, setActive] = useState("home");
   const [scrolled, setScrolled] = useState(false);
@@ -506,7 +506,8 @@ export default function Navbar() {
                 </a>
               ))}
               <span className="ml-auto text-[9px] font-semibold uppercase tracking-[0.14em] text-paragraph/50">
-                Dhaka · GMT+6
+                {location ? location.split(",")[0].trim() : "Chattogram"} ·
+                GMT+6
               </span>
             </div>
 

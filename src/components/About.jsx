@@ -22,7 +22,13 @@ const roles = [
 
 const tools = ["Figma", "Photoshop", "Illustrator", "Adobe XD"];
 
-export default function About() {
+const DEFAULT_EMAIL = "ekramhusain60@gmail.com";
+const DEFAULT_LOCATION = "Chattogram, Bangladesh";
+
+export default function About({
+  contactEmail = DEFAULT_EMAIL,
+  location = DEFAULT_LOCATION,
+}) {
   return (
     <section
       id="about"
@@ -81,11 +87,11 @@ export default function About() {
 
             <div className="mt-5 flex items-center justify-between gap-4">
               <p className="text-sm text-white/75">
-                Visual Designer · Chattogram, Bangladesh
+                Visual Designer · {location}
               </p>
 
               <a
-                href="mailto:ekramhusain60@gmail.com"
+                href={`mailto:${contactEmail}`}
                 aria-label="Email Ekram Hossen"
                 className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-white/30 text-white transition-all duration-300 hover:border-primary hover:bg-primary"
               >
@@ -118,10 +124,10 @@ export default function About() {
             </div>
 
             <p className="mt-6 max-w-2xl text-base leading-8 text-paragraph">
-              Born and raised in Chattogram, Bangladesh. I’m a visual
-              designer who enjoys turning ideas into clear and meaningful
-              visuals. Outside of design, I like exploring new creative
-              trends, photography, and finding inspiration in everyday life.
+              Born and raised in {location}. I’m a visual designer who enjoys
+              turning ideas into clear and meaningful visuals. Outside of
+              design, I like exploring new creative trends, photography, and
+              finding inspiration in everyday life.
             </p>
           </motion.div>
 

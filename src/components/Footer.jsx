@@ -11,10 +11,10 @@ import {
 import { FaBehance, FaDribbble, FaLinkedinIn } from "react-icons/fa6";
 
 /* ------------------------------------------------------------------ */
-/*  Footer config — edit these values, the UI updates automatically   */
+/*  Footer config — defaults, overridden from dashboard settings      */
 /* ------------------------------------------------------------------ */
-const EMAIL = "ekramhusain60@gmail.com";
-const LOCATION = "Chattogram, Bangladesh";
+const DEFAULT_EMAIL = "ekramhusain60@gmail.com";
+const DEFAULT_LOCATION = "Chattogram, Bangladesh";
 
 const navLinks = [
   { name: "Home", href: "#home" },
@@ -56,7 +56,13 @@ function ColumnHeading({ children }) {
   );
 }
 
-export default function Footer() {
+export default function Footer({
+  contactEmail = DEFAULT_EMAIL,
+  location = DEFAULT_LOCATION,
+}) {
+  const EMAIL = contactEmail;
+  const LOCATION = location;
+
   return (
     <footer className="relative isolate overflow-hidden border-t border-line bg-gradient-to-b from-transparent to-secondary/25 dark:to-secondary/30">
 

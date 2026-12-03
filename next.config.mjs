@@ -2,8 +2,10 @@
 const nextConfig = {
   /* config options here */
   images: {
-    // Admins can paste any https image URL from the dashboard.
-    remotePatterns: [{ protocol: "https", hostname: "**" }],
+    // Only your Cloudinary images may go through the image optimizer.
+    // (A wildcard host lets anyone use your site as a free image proxy,
+    // which counts against your Vercel image-optimization quota.)
+    remotePatterns: [{ protocol: "https", hostname: "res.cloudinary.com" }],
   },
   experimental: {
     agentFeedback: true,

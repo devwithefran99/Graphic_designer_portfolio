@@ -68,21 +68,22 @@ function Corner({ className }) {
   );
 }
 
-export default function Services({ services = defaultServices }) {
+export default function Services({ services }) {
   const sectionRef = useRef(null);
   const [activeIndex, setActiveIndex] = useState(0);
 
   /* normalise whatever comes from admin */
-  const source =
-    Array.isArray(services) && services.length ? services : defaultServices;
-  const items = source.map((s, i) => ({
-    category: s.category || "",
-    title: s.title || "Untitled service",
-    description: s.description || "",
-    tags: Array.isArray(s.tags) ? s.tags : [],
-    href: s.href || "",
-    number: String(i + 1).padStart(2, "0"),
-  }));
+  const source = Array.isArray(services) ? services : defaultServices;
+  const items = source
+    .filter((s) => s && (s.title || s.category))
+    .map((s, i) => ({
+      category: s.category || "",
+      title: s.title || "Untitled service",
+      description: s.description || "",
+      tags: Array.isArray(s.tags) ? s.tags : [],
+      href: s.href || "",
+      number: String(i + 1).padStart(2, "0"),
+    }));
   const total = items.length;
   const totalLabel = String(total).padStart(2, "0");
 
@@ -93,13 +94,14 @@ export default function Services({ services = defaultServices }) {
   const progressBar = useSpring(scrollYProgress, { stiffness: 120, damping: 28 });
 
   useMotionValueEvent(scrollYProgress, "change", (p) => {
+    if (!total) return;
     setActiveIndex(Math.min(total - 1, Math.max(0, Math.floor(p * total))));
   });
 
   /* click an index / dot -> scroll to that card */
   const goTo = (i) => {
     const el = sectionRef.current;
-    if (!el) return;
+    if (!el || !total) return;
     const top = el.getBoundingClientRect().top + window.scrollY;
     const range = el.offsetHeight - window.innerHeight;
     window.scrollTo({
@@ -107,6 +109,8 @@ export default function Services({ services = defaultServices }) {
       behavior: "smooth",
     });
   };
+
+  if (!total) return null;
 
   return (
     <section

@@ -33,6 +33,7 @@ export default function Work({
 }) {
   const [activeCategory, setActiveCategory] = useState("All");
   const [selectedId, setSelectedId] = useState(null);
+  const [expanded, setExpanded] = useState(false);
 
   const list = useMemo(
     () =>
@@ -61,21 +62,55 @@ export default function Work({
       ? list
       : list.filter((p) => p.category === activeCategory);
 
+  /* ---------- pagination ----------
+   * "All" starts with one card per category; a category tab starts with six
+   * cards. "See more" (centered under the grid) reveals the rest.
+   */
+  const initialVisible =
+    activeCategory === "All"
+      ? (() => {
+          const seen = new Set();
+          const picks = [];
+
+          categories
+            .filter((category) => category !== "All")
+            .forEach((category) => {
+              const first = filtered.find((p) => p.category === category);
+              if (first) {
+                picks.push(first);
+                seen.add(category);
+              }
+            });
+
+          filtered.forEach((p) => {
+            if (!seen.has(p.category)) {
+              picks.push(p);
+              seen.add(p.category);
+            }
+          });
+
+          return picks;
+        })()
+      : filtered.slice(0, 6);
+
+  const visible = expanded ? filtered : initialVisible;
+  const hasMore = visible.length < filtered.length;
+
   /* pop-up navigation stays inside the current filter */
-  const selectedIndex = filtered.findIndex((p) => p.id === selectedId);
-  const selected = selectedIndex >= 0 ? filtered[selectedIndex] : null;
+  const selectedIndex = visible.findIndex((p) => p.id === selectedId);
+  const selected = selectedIndex >= 0 ? visible[selectedIndex] : null;
 
   const showPrevious = useCallback(() => {
     if (selectedIndex < 0) return;
     setSelectedId(
-      filtered[(selectedIndex - 1 + filtered.length) % filtered.length].id
+      visible[(selectedIndex - 1 + visible.length) % visible.length].id
     );
-  }, [filtered, selectedIndex]);
+  }, [visible, selectedIndex]);
 
   const showNext = useCallback(() => {
     if (selectedIndex < 0) return;
-    setSelectedId(filtered[(selectedIndex + 1) % filtered.length].id);
-  }, [filtered, selectedIndex]);
+    setSelectedId(visible[(selectedIndex + 1) % visible.length].id);
+  }, [visible, selectedIndex]);
 
   useEffect(() => {
     if (!selected) return;
@@ -121,17 +156,17 @@ export default function Work({
               A Curated Collection
             </motion.p>
 
-            <div className="overflow-hidden pb-2">
-              <motion.h3
-                initial={{ y: "110%" }}
-                whileInView={{ y: "0%" }}
-                viewport={{ once: true }}
-                transition={{ duration: 1, ease }}
-                className="text-5xl font-black leading-[0.95] tracking-[-0.065em] text-heading sm:whitespace-nowrap sm:text-6xl lg:text-7xl xl:text-8xl"
-              >
-                Selected<span className="text-primary"> Works.</span>
-              </motion.h3>
-            </div>
+           <div className="overflow-hidden pb-2">
+  <motion.h3
+    initial={{ y: 40, opacity: 0 }}
+    whileInView={{ y: 0, opacity: 1 }}
+    viewport={{ once: true, amount: 0.3 }}
+    transition={{ duration: 1, ease }}
+    className="text-5xl font-black leading-[0.95] tracking-[-0.065em] text-heading sm:whitespace-nowrap sm:text-6xl lg:text-7xl xl:text-8xl"
+  >
+    Selected<span className="text-primary"> Works.</span>
+  </motion.h3>
+</div>
 
             <motion.p
               initial={{ opacity: 0, y: 15 }}
@@ -171,7 +206,10 @@ export default function Work({
                     role="tab"
                     type="button"
                     aria-selected={isActive}
-                    onClick={() => setActiveCategory(tab)}
+                    onClick={() => {
+                      setActiveCategory(tab);
+                      setExpanded(false);
+                    }}
                     className={`relative z-10 flex shrink-0 items-center gap-2 whitespace-nowrap rounded-full px-5 py-3 text-sm font-semibold transition-colors duration-300 ${
                       isActive ? "text-white" : "text-paragraph hover:text-heading"
                     }`}
@@ -199,8 +237,8 @@ export default function Work({
 
           <p className="text-xs text-paragraph/60">
             Showing{" "}
-            <span className="font-bold text-primary">{pad(filtered.length)}</span>{" "}
-            projects
+            <span className="font-bold text-primary">{pad(visible.length)}</span>{" "}
+            of {pad(filtered.length)} projects
           </p>
         </div>
 
@@ -210,7 +248,7 @@ export default function Work({
           className="grid grid-cols-1 gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-3 lg:gap-x-8 lg:pb-14"
         >
           <AnimatePresence mode="popLayout">
-            {filtered.map((project, index) => (
+            {visible.map((project, index) => (
               <WorkCard
                 key={project.id}
                 project={project}
@@ -224,6 +262,39 @@ export default function Work({
           </AnimatePresence>
         </motion.div>
 
+        {/* ---------- see more / show less ---------- */}
+        {(hasMore || expanded) && (
+          <div className="mt-12 flex justify-center lg:mt-2">
+            <motion.button
+              type="button"
+              onClick={() => setExpanded((value) => !value)}
+              aria-expanded={expanded}
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.6, ease }}
+              className="group inline-flex items-center gap-3 rounded-full border border-line bg-card/60 px-7 py-4 text-sm font-semibold text-heading backdrop-blur transition-all duration-300 hover:border-primary hover:bg-primary hover:text-white"
+            >
+              {expanded ? "Show less" : "See more"}
+
+              {!expanded && (
+                <span className="rounded-full bg-primary/10 px-2 py-0.5 text-[10px] font-bold tabular-nums text-primary transition-colors duration-300 group-hover:bg-white/20 group-hover:text-white">
+                  {pad(filtered.length - visible.length)}
+                </span>
+              )}
+
+              <span
+                aria-hidden="true"
+                className={`text-base transition-transform duration-300 ${
+                  expanded ? "rotate-180" : ""
+                }`}
+              >
+                ↓
+              </span>
+            </motion.button>
+          </div>
+        )}
+
         {/* ---------- empty state ---------- */}
         {filtered.length === 0 && (
           <div className="rounded-3xl border border-dashed border-line bg-card/60 p-14 text-center">
@@ -234,28 +305,7 @@ export default function Work({
           </div>
         )}
 
-        {/* ---------- bottom CTA ---------- */}
-        <motion.a
-          href="#contact"
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.8, ease }}
-          className="group mt-12 flex items-center justify-between gap-6 border-y border-line py-8 sm:py-10"
-        >
-          <div>
-            <p className="text-xs text-paragraph/50">
-              Every project tells a different story.
-            </p>
-            <p className="mt-2 text-2xl font-black tracking-tight text-heading transition-colors duration-300 group-hover:text-primary sm:text-4xl lg:text-5xl">
-              Have a project in mind?
-            </p>
-          </div>
-
-          <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full border border-line text-2xl text-heading transition-all duration-300 group-hover:rotate-45 group-hover:border-primary group-hover:bg-primary group-hover:text-white sm:h-20 sm:w-20 sm:text-3xl">
-            ↗
-          </span>
-        </motion.a>
+       
       </div>
 
       {/* ---------- pop-up ---------- */}

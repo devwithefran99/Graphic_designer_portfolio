@@ -1,8 +1,8 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import Image from "next/image";
 import { AnimatePresence, motion } from "framer-motion";
+import ProjectImage from "./ProjectImage";
 
 const ease = [0.22, 1, 0.36, 1];
 const pad = (n) => String(n).padStart(2, "0");
@@ -41,7 +41,7 @@ function TallFrame({ project }) {
 
       <div className="min-h-[40vh] bg-secondary">
         {sources.map((src, i) => (
-          <Image
+          <ProjectImage
             key={`${src}-${i}`}
             src={src}
             alt={`${project.title} ${sources.length > 1 ? i + 1 : ""}`.trim()}

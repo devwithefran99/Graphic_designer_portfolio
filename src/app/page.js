@@ -5,26 +5,40 @@ import Work from "@/components/work/Work";
 import WorkWith from "@/components/work/WorkWith";
 import Resume from "@/components/Resume";
 import Contact from "@/components/Contact";
+import { CATEGORY_NAMES } from "@/lib/categories";
+import { listClients } from "@/lib/clients";
 import { listPublishedProjects } from "@/lib/projects";
+import { listServices } from "@/lib/services";
+import { getSettings } from "@/lib/settings";
 
-// Projects are edited from the admin dashboard, so read them fresh on request.
-export const dynamic = "force-dynamic";
+// The page is cached and rebuilt at most once a minute. Saving, publishing or
+// deleting content in the dashboard also calls revalidatePath("/"), so changes
+// show up right away, while visitors no longer hit MongoDB every time.
+export const revalidate = 60;
 
 export default async function Page() {
-  const projects = await listPublishedProjects();
-  const categories = [
-    ...new Set(projects.map((project) => project.category).filter(Boolean)),
-  ];
+  const [projects, clients, services, settings] = await Promise.all([
+    listPublishedProjects(),
+    listClients(),
+    listServices(),
+    getSettings(),
+  ]);
 
   return (
     <div>
       <Hero />
-      <Work projects={projects} categories={categories} />
-      <WorkWith />
-      <Services />
-      <About />
+      <Work projects={projects} categories={CATEGORY_NAMES} />
+      <WorkWith clients={clients} />
+      <Services services={services} />
+      <About
+        contactEmail={settings.contactEmail}
+        location={settings.location}
+      />
       <Resume />
-      <Contact />
+      <Contact
+        contactEmail={settings.contactEmail}
+        location={settings.location}
+      />
     </div>
   );
 }

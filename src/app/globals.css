@@ -1,6 +1,6 @@
 @import "tailwindcss";
 
-/* next-themes toggles `class="dark"` on <html> */
+/* Theme provider toggles `class="dark"` on <html> */
 @custom-variant dark (&:where(.dark, .dark *));
 
 /* ------------------------------------------------------------------ */
