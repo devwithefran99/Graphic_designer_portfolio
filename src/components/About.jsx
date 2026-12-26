@@ -3,7 +3,8 @@
 
 import Image from "next/image";
 import { motion } from "framer-motion";
-import { FiCheckCircle, FiArrowUpRight } from "react-icons/fi";
+import { FiCheckCircle, FiMail } from "react-icons/fi";
+import CvButton from "./CvButton";
 
 const roles = [
   {
@@ -42,11 +43,15 @@ export default function About({
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.2 }}
           transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
-          className="group relative min-h-[480px] overflow-hidden rounded-[28px] border border-line bg-card sm:min-h-[580px] lg:min-h-[650px]"
+          className="group relative min-h-[560px] overflow-hidden rounded-[28px] border border-line bg-card sm:min-h-[580px] lg:min-h-[730px] xl:min-h-[650px]"
         >
-          {/* Portrait image */}
+          {/* Glow behind the portrait */}
+          <div className="absolute left-1/2 top-[42%] h-[65%] w-[80%] -translate-x-1/2 -translate-y-1/2 rounded-full bg-primary/25 blur-[90px]" />
+
+          {/* Portrait image: fades out from the bottom into the card. It sits higher
+              where the CV button wraps onto its own line below the name. */}
           <motion.div
-            className="absolute inset-0"
+            className="absolute inset-x-0 bottom-[calc(14%+5rem)] top-[12%] sm:bottom-[14%] lg:bottom-[calc(14%+5rem)] xl:bottom-[14%] [mask-image:linear-gradient(to_top,transparent_3%,rgba(0,0,0,0.15)_11%,rgba(0,0,0,0.5)_21%,rgba(0,0,0,0.85)_32%,black_42%)]"
             animate={{ y: [0, -5, 0] }}
             transition={{
               duration: 6,
@@ -55,48 +60,48 @@ export default function About({
             }}
           >
             <Image
-              src="/Image/hero_image.png"
+              src="/Image/hero_image.webp"
               alt="Ekram Hossen"
               fill
               priority
               sizes="(max-width: 1024px) 100vw, 50vw"
-              className="object-cover object-center transition-transform duration-700 group-hover:scale-[1.035]"
+              className="origin-bottom object-contain object-bottom transition-transform duration-700 group-hover:scale-[1.035]"
             />
           </motion.div>
 
-          {/* Image overlay */}
-          <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-black/10" />
-
           {/* Small label */}
-          <div className="absolute left-7 top-7 flex items-center gap-2 rounded-full border border-white/20 bg-black/25 px-4 py-2 backdrop-blur-md">
+          <div className="absolute left-7 top-7 flex items-center gap-2 rounded-full border border-line bg-card/60 px-4 py-2 backdrop-blur-md">
             <span className="h-2 w-2 rounded-full bg-green-400" />
-            <span className="text-xs font-medium tracking-wide text-white">
+            <span className="text-xs font-medium tracking-wide text-heading">
               DESIGNER & CREATIVE
             </span>
           </div>
 
           {/* Name */}
           <div className="absolute bottom-0 left-0 right-0 p-7 sm:p-10">
-            <p className="mb-2 text-xs font-semibold uppercase tracking-[3px] text-white/65">
+            <p className="mb-2 text-xs font-semibold uppercase tracking-[3px] text-paragraph">
               The person behind the pixels
             </p>
 
-            <h2 className="text-4xl font-bold tracking-tight text-white sm:text-5xl lg:text-6xl">
+            <h2 className="text-4xl font-bold tracking-tight text-heading sm:text-5xl lg:text-6xl">
               Ekram Hossen<span className="text-primary">.</span>
             </h2>
 
-            <div className="mt-5 flex items-center justify-between gap-4">
-              <p className="text-sm text-white/75">
+            <div className="mt-5 flex flex-wrap items-center justify-between gap-4">
+              <p className="text-sm text-paragraph">
                 Visual Designer · {location}
               </p>
 
-              <a
-                href={`mailto:${contactEmail}`}
-                aria-label="Email Ekram Hossen"
-                className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-white/30 text-white transition-all duration-300 hover:border-primary hover:bg-primary"
-              >
-                <FiArrowUpRight size={20} />
-              </a>
+              <div className="flex items-center gap-3">
+                <CvButton />
+                <a
+                  href={`mailto:${contactEmail}`}
+                  aria-label="Email Ekram Hossen"
+                  className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-line text-heading transition-all duration-300 hover:border-primary hover:bg-primary hover:text-on-primary"
+                >
+                  <FiMail size={18} />
+                </a>
+              </div>
             </div>
           </div>
         </motion.div>

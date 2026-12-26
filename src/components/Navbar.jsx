@@ -1,6 +1,8 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { CV } from "@/components/CvButton";
+import LogoMark from "@/components/LogoMark";
 import { useTheme } from "@/components/Providers";
 import {
   FiArrowUpRight,
@@ -16,9 +18,8 @@ import { FaBehance, FaDribbble, FaLinkedinIn } from "react-icons/fa6";
 /*  Site config — edit these values, the UI updates automatically     */
 /* ------------------------------------------------------------------ */
 const SITE = {
-  name: "Ekram",
+  name: "Ekram Husain",
   role: "Graphic & UX/UI Designer",
-  resume: "/cv.pdf",
 };
 
 const navLinks = [
@@ -26,7 +27,7 @@ const navLinks = [
   { name: "Work", href: "#projects" },
   { name: "Services", href: "#services" },
   { name: "About", href: "#about" },
-  { name: "Experience", href: "#resume" },
+  { name: "Experience", href: "#experience" },
   { name: "Contact", href: "#contact" },
 ];
 
@@ -45,33 +46,9 @@ function Logo({ onClick }) {
       href="#home"
       onClick={onClick}
       aria-label={`${SITE.name} — ${SITE.role}`}
-      className="group flex shrink-0 items-center gap-2.5"
+      className="group flex shrink-0 flex-col items-start justify-center leading-none"
     >
-      <span
-        className="
-          relative grid h-10 w-10 place-items-center overflow-hidden rounded-[13px]
-          bg-gradient-to-br from-primary to-primary-hover text-on-primary
-          shadow-lg shadow-primary/25 ring-1 ring-inset ring-white/25
-          transition-all duration-500 group-hover:-rotate-6 group-hover:scale-105
-          sm:h-11 sm:w-11
-        "
-      >
-        <span className="font-display text-lg font-extrabold leading-none tracking-tighter sm:text-xl">
-          {SITE.name.charAt(0)}
-        </span>
-        <span className="pointer-events-none absolute -right-2 -top-2 h-5 w-5 rounded-full bg-white/20 blur-[2px]" />
-        <span className="pointer-events-none absolute -bottom-3 -left-1 h-5 w-5 rounded-full bg-black/10 blur-[3px]" />
-      </span>
-
-      <span className="flex flex-col justify-center leading-none">
-        <span className="font-display text-[15px] font-bold tracking-tight text-heading sm:text-base">
-          {SITE.name}
-          <span className="text-primary">.</span>
-        </span>
-        <span className="mt-1 text-[8.5px] font-semibold uppercase tracking-[0.16em] text-paragraph/70 sm:text-[9px]">
-          {SITE.role}
-        </span>
-      </span>
+      <LogoMark className="h-[26px] w-auto shrink-0 origin-left transition-transform duration-500 group-hover:scale-105 sm:h-[31px]" />
     </a>
   );
 }
@@ -308,20 +285,23 @@ export default function Navbar({ location }) {
 
             <ThemeToggle />
 
+            {/* icon only on phones, full label from sm up */}
             <a
-              href="#contact"
+              href={CV.href}
+              download={CV.fileName}
+              aria-label="Download CV"
               className="
-                group hidden items-center gap-1.5 rounded-xl bg-primary px-4 py-2.5
+                group hidden h-10 shrink-0 items-center gap-1.5 rounded-xl bg-primary px-3
                 text-[11px] font-bold uppercase tracking-[0.1em] text-on-primary
                 shadow-lg shadow-primary/25 transition-all duration-300
                 hover:-translate-y-0.5 hover:bg-primary-hover hover:shadow-xl
-                hover:shadow-primary/35 sm:flex
+                hover:shadow-primary/35 min-[360px]:flex sm:px-4
               "
             >
-              Let&apos;s Talk
-              <FiArrowUpRight
-                size={14}
-                className="transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+              <span className="hidden sm:inline">Download CV</span>
+              <FiDownload
+                size={15}
+                className="transition-transform duration-300 group-hover:translate-y-0.5"
               />
             </a>
 
@@ -530,8 +510,8 @@ export default function Navbar({ location }) {
             </a>
 
             <a
-              href={SITE.resume}
-              download
+              href={CV.href}
+              download={CV.fileName}
               onClick={closeMenu}
               className="
                 mt-2 flex w-full items-center justify-center gap-2 rounded-xl

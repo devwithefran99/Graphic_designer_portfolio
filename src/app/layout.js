@@ -34,7 +34,7 @@ export default async function RootLayout({ children }) {
       suppressHydrationWarning
       className={`dark ${manrope.variable} ${sora.variable} h-full antialiased`}
     >
-      <body className="flex min-h-full flex-col bg-page text-foreground">
+      <body className="flex min-h-dvh flex-col bg-page text-foreground">
         {/*
           The saved theme is applied by `src/instrumentation-client.js`, which
           Next.js runs before React hydrates. Rendering no <script> here keeps

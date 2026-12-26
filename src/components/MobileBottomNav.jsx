@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { usePathname } from "next/navigation";
 import {
   AnimatePresence,
   motion,
@@ -75,10 +76,13 @@ function notchPath(cx, w) {
  * Floating bottom navbar (all screen sizes).
  * - Hover (mouse) or tap/click moves the bubble to that item.
  * - Click / tap opens the link.
+ * - Stays hidden over the hero, so it never covers the hero buttons.
  */
 export default function MobileBottomNav({ items = DEFAULT_ITEMS }) {
   const list = items.filter((item) => item?.href && ICONS[item.icon]);
   const [active, setActive] = useState(0);
+  const [visible, setVisible] = useState(false);
+  const pathname = usePathname();
 
   const ref = useRef(null);
   const first = useRef(true);
@@ -116,6 +120,20 @@ export default function MobileBottomNav({ items = DEFAULT_ITEMS }) {
     return () => observer.disconnect();
   }, [active, count, centre, width]);
 
+  // Show the bar once the hero has scrolled out of the strip where the bar sits
+  // (the bottom ~14% of the screen). Pages without a hero always show it.
+  useEffect(() => {
+    const hero = document.getElementById("home");
+
+    const observer = new IntersectionObserver(
+      ([entry]) => setVisible(!hero || !entry.isIntersecting),
+      { rootMargin: "-86% 0px 0px 0px" }
+    );
+    observer.observe(hero ?? document.body);
+
+    return () => observer.disconnect();
+  }, [pathname]);
+
   if (count === 0) return null;
 
   const ActiveIcon = ICONS[list[active].icon];
@@ -123,9 +141,10 @@ export default function MobileBottomNav({ items = DEFAULT_ITEMS }) {
   return (
     <motion.nav
       aria-label="Social links"
-      initial={{ y: 120, opacity: 0 }}
-      animate={{ y: 0, opacity: 1 }}
-      transition={{ duration: 0.8, ease, delay: 0.4 }}
+      inert={!visible}
+      initial={false}
+      animate={visible ? { y: 0, opacity: 1 } : { y: 120, opacity: 0 }}
+      transition={{ duration: 0.5, ease }}
       className="pointer-events-none fixed inset-x-0 bottom-0 z-50 flex justify-center"
       style={{ paddingBottom: "env(safe-area-inset-bottom)" }}
     >

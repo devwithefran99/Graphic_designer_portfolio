@@ -7,6 +7,7 @@ import {
   useSpring,
   useMotionValueEvent,
 } from "framer-motion";
+import { useLenis } from "lenis/react";
 
 /* ------------------------------------------------------------------ *
  *  ADMIN-READY DATA
@@ -98,16 +99,15 @@ export default function Services({ services }) {
     setActiveIndex(Math.min(total - 1, Math.max(0, Math.floor(p * total))));
   });
 
+  const lenis = useLenis();
+
   /* click an index / dot -> scroll to that card */
   const goTo = (i) => {
     const el = sectionRef.current;
     if (!el || !total) return;
     const top = el.getBoundingClientRect().top + window.scrollY;
     const range = el.offsetHeight - window.innerHeight;
-    window.scrollTo({
-      top: top + ((i + 0.5) / total) * range,
-      behavior: "smooth",
-    });
+    lenis?.scrollTo(top + ((i + 0.5) / total) * range);
   };
 
   if (!total) return null;

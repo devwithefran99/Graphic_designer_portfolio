@@ -80,7 +80,6 @@
 /* ------------------------------------------------------------------ */
 @layer base {
   html {
-    scroll-behavior: smooth;
     scroll-padding-top: 100px;
     -webkit-tap-highlight-color: transparent;
   }
@@ -122,6 +121,16 @@
   }
 }
 
+/* Dashboard visitor chart: draws in from left to right */
+@keyframes chart-reveal {
+  from {
+    clip-path: inset(-10px 100% -10px 0);
+  }
+  to {
+    clip-path: inset(-10px -10px -10px 0);
+  }
+}
+
 @keyframes float-y {
   0%, 100% {
     transform: translateY(0);
@@ -158,10 +167,6 @@
 /*  Respect reduced motion                                            */
 /* ------------------------------------------------------------------ */
 @media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-
   *,
   *::before,
   *::after {

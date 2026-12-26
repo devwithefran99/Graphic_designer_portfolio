@@ -2,6 +2,7 @@
 
 import { revalidatePath } from "next/cache";
 import { headers } from "next/headers";
+import { ObjectId } from "mongodb";
 import { auth } from "@/lib/auth";
 import { getDb } from "@/lib/db";
 import { requireAdmin } from "@/lib/session";
@@ -64,19 +65,26 @@ export async function changeEmail(previousState, formData) {
   }
 
   try {
+    // Better Auth exposes the id as a string but stores it as an ObjectId.
+    const userId = new ObjectId(session.user.id);
+
     const taken = await users().findOne({
       email: newEmail,
-      _id: { $ne: session.user.id },
+      _id: { $ne: userId },
     });
 
     if (taken) {
       return { error: "Another account already uses this email address." };
     }
 
-    await users().updateOne(
-      { _id: session.user.id },
+    const { matchedCount } = await users().updateOne(
+      { _id: userId },
       { $set: { email: newEmail, updatedAt: new Date() } }
     );
+
+    if (matchedCount !== 1) {
+      return { error: "Could not find your account. The email was not changed." };
+    }
   } catch (error) {
     console.error("Could not change the admin email.", error);
     return { error: "Could not update the email. Please try again." };

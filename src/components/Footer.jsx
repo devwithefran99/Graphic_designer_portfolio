@@ -9,6 +9,7 @@ import {
   FiMapPin,
 } from "react-icons/fi";
 import { FaBehance, FaDribbble, FaLinkedinIn } from "react-icons/fa6";
+import LogoMark from "@/components/LogoMark";
 
 /* ------------------------------------------------------------------ */
 /*  Footer config — defaults, overridden from dashboard settings      */
@@ -142,23 +143,13 @@ export default function Footer({
           >
             <a
               href="#home"
-              aria-label="Ekram — Graphic & UX/UI Designer"
-              className="group inline-flex items-center gap-3"
+              aria-label="Ekram Husain — Graphic & UX/UI Designer"
+              className="group inline-flex flex-col items-start leading-none"
             >
-              <span className="relative grid h-12 w-12 place-items-center overflow-hidden rounded-[14px] bg-gradient-to-br from-primary to-primary-hover text-on-primary shadow-lg shadow-primary/25 ring-1 ring-inset ring-white/25 transition-all duration-500 group-hover:-rotate-6 group-hover:scale-105">
-                <span className="font-display text-xl font-extrabold leading-none tracking-tighter">
-                  E
-                </span>
-                <span className="pointer-events-none absolute -right-2 -top-2 h-5 w-5 rounded-full bg-white/20 blur-[2px]" />
-              </span>
+              <LogoMark className="h-10 w-auto shrink-0 origin-left transition-transform duration-500 group-hover:scale-105" />
 
-              <span className="flex flex-col justify-center leading-none">
-                <span className="font-display text-lg font-bold tracking-tight text-heading">
-                  Ekram<span className="text-primary">.</span>
-                </span>
-                <span className="mt-1 text-[9px] font-semibold uppercase tracking-[0.16em] text-paragraph/70">
-                  Graphic &amp; UX/UI Designer
-                </span>
+              <span className="mt-2 text-[9px] font-semibold uppercase tracking-[0.16em] text-paragraph/70">
+                Graphic &amp; UX/UI Designer
               </span>
             </a>
 

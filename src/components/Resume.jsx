@@ -16,57 +16,14 @@ import {
   FiMapPin,
   FiCalendar,
 } from "react-icons/fi";
+import CvButton from "./CvButton";
 
 /* ------------------------------------------------------------------ *
- *  ADMIN-READY DATA
- *  Pass `education` and/or `experiences` as props (from your admin/API).
- *  Field names are the same as before, so mapping is 1-to-1:
+ *  Entries are managed from /admin/resume and passed in by app/page.js:
  *
  *  education:   { title, year, institution, location }
  *  experiences: { position, company, period, location }
  * ------------------------------------------------------------------ */
-
-const defaultEducation = [
-  {
-    title: "Dakhil",
-    year: "2020",
-    institution: "Munirul Ulom Baria Islamia Dakhil Madrash",
-    location: "Rangamatia, Fatickchari, Chattogram",
-  },
-  {
-    title: "Alim",
-    year: "2022",
-    institution: "Jamia Millia Ahmodia Kamil Madrash",
-    location: "Nazirhat, Fatickchari, Chattogram",
-  },
-  {
-    title: "Honors",
-    year: "Running",
-    institution: "Subhania Alia Kamil Madrassah",
-    location: "Pathorghata, Kotowali, Chattogram",
-  },
-];
-
-const defaultExperiences = [
-  {
-    position: "Graphic & UX/UI Designer",
-    company: "Wiki Tech BD",
-    period: "",
-    location: "Chattogram, Bangladesh",
-  },
-  {
-    position: "Graphic Designer (Project-Based)",
-    company: "Tiger Branding",
-    period: "",
-    location: "Amsterdam, Netherlands",
-  },
-  {
-    position: "Junior Graphic Designer",
-    company: "Marketian Agency",
-    period: "2023 – 2024",
-    location: "Zakir Hossen Road, Khulshi, Chattogram",
-  },
-];
 
 const ease = [0.22, 1, 0.36, 1];
 const isLive = (text = "") => /running|present|now|current/i.test(text);
@@ -269,8 +226,8 @@ function Timeline({ items }) {
 /* ------------------------------ section ------------------------------ */
 
 export default function EducationExperience({
-  education = defaultEducation,
-  experiences = defaultExperiences,
+  education = [],
+  experiences = [],
 }) {
   const [tab, setTab] = useState("experience");
 
@@ -334,6 +291,8 @@ export default function EducationExperience({
               A little journey through what I&apos;ve learned and where I&apos;ve
               put my creativity into practice.
             </p>
+
+            <CvButton className="mt-6" />
           </div>
 
           {/* tab switch */}

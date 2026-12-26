@@ -1,12 +1,15 @@
-import { NextResponse } from "next/server";
+import { after, NextResponse } from "next/server";
 import { randomUUID } from "node:crypto";
 import { getDb } from "@/lib/db";
+import { sendMessageAlert } from "@/lib/mail";
 
 // Simple in-memory guard for local use. On Vercel, put a proper rate limiter
 // (e.g. Upstash) in front of this route.
 const attempts = new Map();
 const WINDOW_MS = 60_000;
 const MAX_PER_WINDOW = 5;
+
+const MAX_LENGTH = { name: 120, email: 160, projectType: 60, message: 5000 };
 
 function isRateLimited(ip) {
   const now = Date.now();
@@ -53,6 +56,20 @@ export async function POST(request) {
       );
     }
 
+    if (
+      name.length > MAX_LENGTH.name ||
+      email.length > MAX_LENGTH.email ||
+      projectType.length > MAX_LENGTH.projectType ||
+      message.length > MAX_LENGTH.message
+    ) {
+      return NextResponse.json(
+        {
+          error: `That is too long. Please keep the message under ${MAX_LENGTH.message} characters.`,
+        },
+        { status: 400 }
+      );
+    }
+
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
       return NextResponse.json(
         { error: "Please enter a valid email address." },
@@ -72,6 +89,10 @@ export async function POST(request) {
         archived: false,
         createdAt: new Date(),
       });
+
+    // Runs after the visitor gets their answer, so a slow or failing mail
+    // server never affects the form.
+    after(() => sendMessageAlert({ name, email, projectType, message }));
 
     return NextResponse.json({ ok: true });
   } catch (error) {

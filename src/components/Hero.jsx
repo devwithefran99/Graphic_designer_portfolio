@@ -219,7 +219,6 @@ export default function Hero() {
   /* typed middle text: CREATIVE (behind) -> DESIGNER (front) */
   const typedBack = useTyped("CREATIVE", 0.9, 120);
   const typedFront = useTyped("DESIGNER", 0.9 + 8 * 0.12 + 0.35, 120);
-  const fade = useTransform(scrollYProgress, [0, 0.7], [1, 0]);
 
   return (
     <section
@@ -301,7 +300,7 @@ export default function Hero() {
             <motion.div
               animate={{ y: [0, -12, 0] }}
               transition={{ duration: 7, repeat: Infinity, ease: "easeInOut" }}
-              className="relative h-full w-full [mask-image:radial-gradient(ellipse_72%_78%_at_50%_46%,black_52%,transparent_100%)] [-webkit-mask-image:radial-gradient(ellipse_72%_78%_at_50%_46%,black_52%,transparent_100%)]"
+              className="relative h-full w-full [mask-image:linear-gradient(to_top,transparent_3%,rgba(0,0,0,0.15)_11%,rgba(0,0,0,0.5)_21%,rgba(0,0,0,0.85)_32%,black_42%),linear-gradient(to_right,transparent,black_15%,black_87%,transparent)] [mask-composite:intersect]"
             >
               <Image
                 src="/Image/hero_image.webp"
@@ -384,8 +383,7 @@ export default function Hero() {
         </motion.div>
 
         {/* ---------- side info (absolute on lg, stacked on mobile) ---------- */}
-        <motion.div
-          style={{ opacity: fade }}
+        <div
           className="relative z-40 mt-6 flex flex-col gap-8 sm:mt-8 lg:mt-0 lg:block"
         >
           {/* left */}
@@ -450,23 +448,23 @@ export default function Hero() {
           >
             <Magnetic
               href="#projects"
-              className="group relative inline-flex items-center justify-center gap-4 overflow-hidden rounded-full bg-primary px-6 py-4 text-sm sm:px-8 sm:py-5 font-bold text-white shadow-2xl shadow-primary/30"
+              className="group relative inline-flex items-center justify-center gap-4 overflow-hidden rounded-full bg-primary px-6 py-4 text-sm sm:px-8 sm:py-5 font-bold text-on-primary shadow-2xl shadow-primary/30 transition-colors hover:bg-primary-hover"
             >
               <span className="absolute inset-0 -translate-x-full bg-white/20 transition-transform duration-500 group-hover:translate-x-0" />
               <span className="relative">Explore My Work</span>
-              <span className="relative flex h-7 w-7 items-center justify-center rounded-full bg-white/20 transition-transform duration-300 group-hover:rotate-45">
+              <span className="relative flex h-7 w-7 items-center justify-center rounded-full bg-on-primary/15 transition-transform duration-300 group-hover:rotate-45">
                 ↗
               </span>
             </Magnetic>
 
             <Magnetic
               href="#contact"
-              className="inline-flex items-center justify-center gap-2 rounded-full border border-line bg-card/50 px-6 py-4 text-sm sm:px-8 sm:py-5 font-semibold text-heading backdrop-blur transition-colors hover:border-primary hover:text-primary"
+              className="inline-flex items-center justify-center gap-2 rounded-full border border-primary/50 bg-card px-6 py-4 text-sm sm:px-8 sm:py-5 font-semibold text-heading transition-colors hover:border-primary hover:text-primary"
             >
               Let&apos;s Talk →
             </Magnetic>
           </motion.div>
-        </motion.div>
+        </div>
       </div>
 
       {/* ---------- marquee ---------- */}
