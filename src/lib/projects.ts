@@ -44,7 +44,7 @@ export async function listPublishedProjects(): Promise<SiteProject[]> {
     return docs.map(toSiteProject);
   } catch (error) {
     console.error("Could not load projects from MongoDB.", error);
-    return [];
+    throw error;
   }
 }
 
@@ -60,7 +60,7 @@ export async function listAllProjects(): Promise<SiteProject[]> {
     return docs.map(toSiteProject);
   } catch (error) {
     console.error("Could not load projects from MongoDB.", error);
-    return [];
+    throw error;
   }
 }
 
@@ -73,6 +73,6 @@ export async function getProject(id: string): Promise<SiteProject | null> {
     return doc ? toSiteProject(doc) : null;
   } catch (error) {
     console.error("Could not load project from MongoDB.", error);
-    return null;
+    throw error;
   }
 }

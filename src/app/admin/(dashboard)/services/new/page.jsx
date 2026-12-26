@@ -1,12 +1,15 @@
 import Link from "next/link";
 import { FiArrowLeft } from "react-icons/fi";
 import ServiceForm from "@/components/admin/ServiceForm";
+import { requireAdmin } from "@/lib/session";
 
 export const metadata = {
   title: "New service — Admin",
 };
 
-export default function NewServicePage() {
+export default async function NewServicePage() {
+  await requireAdmin();
+
   return (
     <div className="mx-auto max-w-6xl space-y-6">
       <Link

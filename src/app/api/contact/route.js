@@ -2,42 +2,26 @@ import { after, NextResponse } from "next/server";
 import { randomUUID } from "node:crypto";
 import { getDb } from "@/lib/db";
 import { sendMessageAlert } from "@/lib/mail";
+import { clientIp, isRateLimited } from "@/lib/rate-limit";
 
-// Simple in-memory guard for local use. On Vercel, put a proper rate limiter
-// (e.g. Upstash) in front of this route.
-const attempts = new Map();
-const WINDOW_MS = 60_000;
-const MAX_PER_WINDOW = 5;
+const LIMIT = { max: 5, windowMs: 60_000 };
 
 const MAX_LENGTH = { name: 120, email: 160, projectType: 60, message: 5000 };
 
-function isRateLimited(ip) {
-  const now = Date.now();
-  const entry = attempts.get(ip);
-
-  if (!entry || entry.reset < now) {
-    attempts.set(ip, { count: 1, reset: now + WINDOW_MS });
-    return false;
-  }
-
-  entry.count += 1;
-  return entry.count > MAX_PER_WINDOW;
-}
-
 export async function POST(request) {
   try {
-    const ip =
-      request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ||
-      "local";
-
-    if (isRateLimited(ip)) {
+    if (await isRateLimited("contact", clientIp(request), LIMIT)) {
       return NextResponse.json(
         { error: "Too many messages. Please try again in a minute." },
         { status: 429 }
       );
     }
 
-    const body = await request.json();
+    const body = await request.json().catch(() => null);
+
+    if (!body || typeof body !== "object") {
+      return NextResponse.json({ error: "Invalid request." }, { status: 400 });
+    }
 
     // Hidden honeypot field: bots fill it, humans never see it.
     if (body.company) {

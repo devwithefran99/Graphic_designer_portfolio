@@ -1,4 +1,5 @@
 import Link from "next/link";
+import LogoMark from "@/components/LogoMark";
 import AdminNav from "./AdminNav";
 import SignOutButton from "./SignOutButton";
 
@@ -9,18 +10,22 @@ export default function AdminShell({ email, children }) {
       <aside className="sticky top-0 z-30 border-b border-line bg-card lg:flex lg:h-dvh lg:w-64 lg:shrink-0 lg:flex-col lg:border-b-0 lg:border-r lg:p-6">
         <div className="flex items-center justify-between gap-3 px-4 pt-3 sm:px-8 lg:p-0">
           <Link href="/admin" className="flex min-w-0 items-center gap-2.5">
-            <span className="grid h-10 w-10 shrink-0 place-items-center rounded-[13px] bg-gradient-to-br from-primary to-primary-hover font-display text-lg font-extrabold text-on-primary shadow-lg shadow-primary/25">
-              E
-            </span>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/icon.svg"
+              alt=""
+              width={40}
+              height={40}
+              className="h-10 w-10 shrink-0 rounded-[10px] shadow-lg shadow-primary/25"
+            />
             <span className="min-w-0">
-              <span className="block text-sm font-bold text-heading">
-                Dashboard
-              </span>
+              <LogoMark className="h-6 w-auto max-w-full" />
+              <span className="sr-only">Ekram Husain dashboard</span>
               <span className="block truncate text-[11px] text-paragraph lg:hidden">
                 {email}
               </span>
-              <span className="hidden text-[10px] uppercase tracking-[0.16em] text-paragraph lg:block">
-                Ekram Portfolio
+              <span className="mt-1 hidden text-[10px] font-semibold uppercase tracking-[0.16em] text-paragraph lg:block">
+                Dashboard
               </span>
             </span>
           </Link>

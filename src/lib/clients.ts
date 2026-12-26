@@ -37,6 +37,6 @@ export async function listClients(): Promise<SiteClient[]> {
     return docs.map(toSiteClient);
   } catch (error) {
     console.error("Could not load clients from MongoDB.", error);
-    return [];
+    throw error;
   }
 }

@@ -3,12 +3,15 @@ import { notFound } from "next/navigation";
 import { FiArrowLeft, FiExternalLink } from "react-icons/fi";
 import ProjectForm from "@/components/admin/ProjectForm";
 import { getProject } from "@/lib/projects";
+import { requireAdmin } from "@/lib/session";
 
 export const metadata = {
   title: "Edit project — Admin",
 };
 
 export default async function EditProjectPage({ params }) {
+  await requireAdmin();
+
   const { id } = await params;
   const project = await getProject(id);
 

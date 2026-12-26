@@ -142,6 +142,198 @@
 
 
 /* ------------------------------------------------------------------ */
+/*  Preloader (src/components/Preloader.jsx)                          */
+/*  0.1s the logo is written · 1.7s the curtain lifts · 2.6s gone     */
+/* ------------------------------------------------------------------ */
+.preloader {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  overflow: hidden;
+  animation: preloader-done 0s linear 2.6s forwards;
+}
+
+/* Already played in this tab */
+.preloaded .preloader {
+  display: none;
+}
+
+.preloader-accent,
+.preloader-panel {
+  position: absolute;
+  inset: 0;
+  animation: preloader-lift 0.8s cubic-bezier(0.76, 0, 0.24, 1) 1.7s forwards;
+}
+
+.preloader-accent {
+  background: linear-gradient(120deg, var(--primary), var(--primary-hover));
+  animation-delay: 1.8s;
+}
+
+.preloader-panel {
+  display: grid;
+  place-items: center;
+  background: var(--background);
+}
+
+.preloader-glow {
+  position: absolute;
+  width: min(80vw, 620px);
+  aspect-ratio: 2;
+  border-radius: 9999px;
+  background: radial-gradient(
+    closest-side,
+    color-mix(in srgb, var(--primary) 24%, transparent),
+    transparent
+  );
+  animation: preloader-glow 1.6s ease-out both;
+}
+
+.preloader-content {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  animation: preloader-content-out 0.45s ease-in 1.6s forwards;
+}
+
+.preloader-logo {
+  position: relative;
+  width: min(72vw, 440px);
+}
+
+.preloader-logo svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.preloader-outline {
+  opacity: 0.16;
+}
+
+.preloader-ink {
+  position: absolute;
+  inset: 0;
+  animation: preloader-write 1.15s cubic-bezier(0.6, 0.05, 0.3, 1) 0.1s both;
+}
+
+.preloader-pen {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 10px;
+  height: 10px;
+  margin: -5px;
+  border-radius: 9999px;
+  background: var(--primary);
+  box-shadow: 0 0 24px 7px color-mix(in srgb, var(--primary) 65%, transparent);
+  animation: preloader-pen 1.15s cubic-bezier(0.6, 0.05, 0.3, 1) 0.1s both;
+}
+
+.preloader-line {
+  width: min(72vw, 440px);
+  height: 1px;
+  margin-top: 1.5rem;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--primary),
+    transparent
+  );
+  animation: preloader-line 1.2s cubic-bezier(0.22, 1, 0.36, 1) 0.35s both;
+}
+
+.preloader-tagline {
+  margin-top: 1.125rem;
+  color: var(--paragraph);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.32em;
+  text-indent: 0.32em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  animation: preloader-tagline 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.7s both;
+}
+
+@media (max-width: 480px) {
+  .preloader-tagline {
+    font-size: 9px;
+    letter-spacing: 0.24em;
+    text-indent: 0.24em;
+  }
+}
+
+@keyframes preloader-write {
+  from {
+    clip-path: inset(-20% 100% -20% -2%);
+  }
+  to {
+    clip-path: inset(-20% -2% -20% -2%);
+  }
+}
+
+@keyframes preloader-pen {
+  0% {
+    left: 0;
+    opacity: 0;
+  }
+  12%, 80% {
+    opacity: 1;
+  }
+  100% {
+    left: 100%;
+    opacity: 0;
+  }
+}
+
+@keyframes preloader-line {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+@keyframes preloader-tagline {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+
+@keyframes preloader-glow {
+  from {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+}
+
+@keyframes preloader-content-out {
+  to {
+    opacity: 0;
+    transform: translateY(-36px);
+  }
+}
+
+@keyframes preloader-lift {
+  to {
+    transform: translateY(-101%);
+  }
+}
+
+@keyframes preloader-done {
+  to {
+    visibility: hidden;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .preloader {
+    display: none;
+  }
+}
+
+/* ------------------------------------------------------------------ */
 /*  Subtle scrollbar                                                  */
 /* ------------------------------------------------------------------ */
 ::-webkit-scrollbar {

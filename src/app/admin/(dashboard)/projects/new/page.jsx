@@ -1,12 +1,15 @@
 import Link from "next/link";
 import { FiArrowLeft } from "react-icons/fi";
 import ProjectForm from "@/components/admin/ProjectForm";
+import { requireAdmin } from "@/lib/session";
 
 export const metadata = {
   title: "New project — Admin",
 };
 
-export default function NewProjectPage() {
+export default async function NewProjectPage() {
+  await requireAdmin();
+
   return (
     <div className="mx-auto max-w-6xl space-y-6">
       <Link

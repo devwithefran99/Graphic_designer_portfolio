@@ -21,6 +21,12 @@ export const auth = betterAuth({
     enabled: true,
     window: 60,
     max: 10,
+    // Shared by all server instances. In memory, every instance would count
+    // on its own and password guessing would hardly be slowed down.
+    storage: "database",
+    customRules: {
+      "/sign-in/email": { window: 60, max: 5 },
+    },
   },
   plugins: [
     admin({

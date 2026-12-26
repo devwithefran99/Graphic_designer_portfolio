@@ -36,7 +36,13 @@ export function publicIdFromUrl(value) {
     /\/image\/upload\/(?:v\d+\/)?(.+)\.[a-z0-9]+$/i
   );
 
-  const publicId = match ? decodeURIComponent(match[1]) : null;
+  let publicId = null;
+
+  try {
+    publicId = match ? decodeURIComponent(match[1]) : null;
+  } catch {
+    // Malformed % sequence: not one of our uploads.
+  }
 
   return publicId && publicId.startsWith(UPLOAD_FOLDER) ? publicId : null;
 }

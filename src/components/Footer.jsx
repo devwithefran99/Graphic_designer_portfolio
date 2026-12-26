@@ -304,7 +304,7 @@ export default function Footer({
           <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 py-6 sm:flex-row">
 
           <p className="text-xs text-paragraph/60">
-            © 2026 Ekram Hossen. All rights reserved.
+            © {new Date().getFullYear()} Ekram Hossen. All rights reserved.
           </p>
 
           <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-3">

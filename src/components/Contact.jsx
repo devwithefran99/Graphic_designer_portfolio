@@ -477,6 +477,7 @@ export default function Contact({
                           name="name"
                           type="text"
                           autoComplete="name"
+                          maxLength={120}
                           placeholder="Jane Doe"
                           value={form.name}
                           onChange={updateField("name")}
@@ -506,6 +507,7 @@ export default function Contact({
                           name="email"
                           type="email"
                           autoComplete="email"
+                          maxLength={160}
                           placeholder="jane@studio.com"
                           value={form.email}
                           onChange={updateField("email")}
@@ -563,6 +565,7 @@ export default function Contact({
                         id="message"
                         name="message"
                         rows={5}
+                        maxLength={5000}
                         placeholder="Tell me about your goals, timeline, and anything that inspires the idea…"
                         value={form.message}
                         onChange={updateField("message")}

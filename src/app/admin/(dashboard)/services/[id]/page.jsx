@@ -3,12 +3,15 @@ import { notFound } from "next/navigation";
 import { FiArrowLeft, FiExternalLink } from "react-icons/fi";
 import ServiceForm from "@/components/admin/ServiceForm";
 import { getService } from "@/lib/services";
+import { requireAdmin } from "@/lib/session";
 
 export const metadata = {
   title: "Edit service — Admin",
 };
 
 export default async function EditServicePage({ params }) {
+  await requireAdmin();
+
   const { id } = await params;
   const service = await getService(id);
 

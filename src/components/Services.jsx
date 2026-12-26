@@ -107,7 +107,10 @@ export default function Services({ services }) {
     if (!el || !total) return;
     const top = el.getBoundingClientRect().top + window.scrollY;
     const range = el.offsetHeight - window.innerHeight;
-    lenis?.scrollTo(top + ((i + 0.5) / total) * range);
+    const target = top + ((i + 0.5) / total) * range;
+
+    if (lenis) lenis.scrollTo(target);
+    else window.scrollTo({ top: target, behavior: "smooth" });
   };
 
   if (!total) return null;

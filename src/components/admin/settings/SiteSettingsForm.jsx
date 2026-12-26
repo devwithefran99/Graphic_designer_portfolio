@@ -118,7 +118,7 @@ export default function SiteSettingsForm({ settings }) {
               Search preview
             </p>
             <p className="mt-2 truncate text-xs text-emerald-600 dark:text-emerald-400">
-              ekramportfolio.com
+              daily-ekram.vercel.app
             </p>
             <p className="mt-0.5 truncate text-base font-semibold text-blue-700 dark:text-blue-400">
               {title || "Your site title"}

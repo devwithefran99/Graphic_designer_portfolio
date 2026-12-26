@@ -25,7 +25,13 @@ export default function LoginForm() {
       });
 
       if (signInError) {
-        setError("Invalid email or password.");
+        setError(
+          signInError.status === 429
+            ? "Too many attempts. Please wait a minute and try again."
+            : signInError.status === 401
+              ? "Invalid email or password."
+              : "Sign-in is not available right now. Please try again later."
+        );
         return;
       }
 

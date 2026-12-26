@@ -17,3 +17,14 @@ try {
   // localStorage can be unavailable (private mode, blocked cookies).
   document.documentElement.classList.add(DEFAULT_THEME);
 }
+
+// The opening animation (Preloader.jsx) plays once per browser tab.
+try {
+  if (window.sessionStorage.getItem("preloaded")) {
+    document.documentElement.classList.add("preloaded");
+  } else {
+    window.sessionStorage.setItem("preloaded", "1");
+  }
+} catch {
+  // sessionStorage can be unavailable: the animation simply plays again.
+}

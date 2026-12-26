@@ -39,7 +39,7 @@ export async function listResume(): Promise<ResumeEntry[]> {
     return docs.map(toResumeEntry);
   } catch (error) {
     console.error("Could not load the resume from MongoDB.", error);
-    return [];
+    throw error;
   }
 }
 
@@ -52,6 +52,6 @@ export async function getResumeEntry(id: string): Promise<ResumeEntry | null> {
     return doc ? toResumeEntry(doc) : null;
   } catch (error) {
     console.error("Could not load the resume entry from MongoDB.", error);
-    return null;
+    throw error;
   }
 }

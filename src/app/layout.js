@@ -2,6 +2,7 @@ import { Manrope, Sora } from "next/font/google";
 import "./globals.css";
 import Providers from "@/components/Providers";
 import AppShell from "@/components/AppShell";
+import Preloader from "@/components/Preloader";
 import { getSettings } from "@/lib/settings";
 
 const manrope = Manrope({
@@ -40,6 +41,7 @@ export default async function RootLayout({ children }) {
           Next.js runs before React hydrates. Rendering no <script> here keeps
           React from warning about script tags (including on error pages).
         */}
+        <Preloader />
         <Providers>
           <AppShell settings={settings}>{children}</AppShell>
         </Providers>

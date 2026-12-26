@@ -97,20 +97,20 @@ export default function Work({
   const hasMore = visible.length < filtered.length;
 
   /* pop-up navigation stays inside the current filter */
-  const selectedIndex = visible.findIndex((p) => p.id === selectedId);
-  const selected = selectedIndex >= 0 ? visible[selectedIndex] : null;
+  const selectedIndex = filtered.findIndex((p) => p.id === selectedId);
+  const selected = selectedIndex >= 0 ? filtered[selectedIndex] : null;
 
   const showPrevious = useCallback(() => {
     if (selectedIndex < 0) return;
     setSelectedId(
-      visible[(selectedIndex - 1 + visible.length) % visible.length].id
+      filtered[(selectedIndex - 1 + filtered.length) % filtered.length].id
     );
-  }, [visible, selectedIndex]);
+  }, [filtered, selectedIndex]);
 
   const showNext = useCallback(() => {
     if (selectedIndex < 0) return;
-    setSelectedId(visible[(selectedIndex + 1) % visible.length].id);
-  }, [visible, selectedIndex]);
+    setSelectedId(filtered[(selectedIndex + 1) % filtered.length].id);
+  }, [filtered, selectedIndex]);
 
   useEffect(() => {
     if (!selected) return;

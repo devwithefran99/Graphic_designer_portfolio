@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { getSession } from "@/lib/session";
+import LogoMark from "@/components/LogoMark";
 import LoginForm from "@/components/admin/LoginForm";
 
 export const metadata = {
@@ -26,12 +27,10 @@ export default async function AdminLoginPage() {
         <div className="mb-8 text-center">
           <Link
             href="/"
-            className="inline-flex items-center gap-2.5 text-sm font-semibold text-paragraph transition-colors hover:text-primary"
+            aria-label="Ekram Husain — back to portfolio"
+            className="inline-block transition-transform duration-500 hover:scale-105"
           >
-            <span className="grid h-10 w-10 place-items-center rounded-[13px] bg-gradient-to-br from-primary to-primary-hover font-display text-lg font-extrabold text-on-primary shadow-lg shadow-primary/25">
-              E
-            </span>
-            Ekram Portfolio
+            <LogoMark className="h-12 w-auto max-w-full" />
           </Link>
 
           <h1 className="mt-6 text-3xl font-black tracking-tight text-heading">

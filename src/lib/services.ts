@@ -34,7 +34,7 @@ export async function listServices(): Promise<SiteService[]> {
     return docs.map(toSiteService);
   } catch (error) {
     console.error("Could not load services from MongoDB.", error);
-    return [];
+    throw error;
   }
 }
 
@@ -47,6 +47,6 @@ export async function getService(id: string): Promise<SiteService | null> {
     return doc ? toSiteService(doc) : null;
   } catch (error) {
     console.error("Could not load service from MongoDB.", error);
-    return null;
+    throw error;
   }
 }

@@ -6,6 +6,7 @@ import {
   FiRotateCcw,
   FiTrash2,
 } from "react-icons/fi";
+import { TIME_ZONE } from "@/lib/analytics";
 import { getDb } from "@/lib/db";
 import { requireAdmin } from "@/lib/session";
 import ConfirmSubmit from "@/components/admin/ConfirmSubmit";
@@ -22,7 +23,14 @@ export const metadata = {
 function formatDate(value) {
   if (!value) return "";
   const date = new Date(value);
-  return Number.isNaN(date.getTime()) ? "" : date.toLocaleString();
+
+  if (Number.isNaN(date.getTime())) return "";
+
+  return date.toLocaleString("en-GB", {
+    timeZone: TIME_ZONE,
+    dateStyle: "medium",
+    timeStyle: "short",
+  });
 }
 
 export default async function MessagesPage() {
@@ -38,6 +46,7 @@ export default async function MessagesPage() {
       .toArray();
   } catch (error) {
     console.error("Could not load messages.", error);
+    throw error;
   }
 
   const unread = messages.filter((m) => !m.read && !m.archived).length;
