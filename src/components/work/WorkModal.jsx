@@ -92,7 +92,7 @@ function Details({ project }) {
           href={project.link}
           target="_blank"
           rel="noopener noreferrer"
-          className="group mt-6 inline-flex items-center gap-3 rounded-full bg-primary px-6 py-3.5 text-sm font-bold text-white shadow-lg shadow-primary/25 transition-shadow hover:shadow-primary/40"
+          className="group mt-6 inline-flex items-center gap-3 rounded-full bg-primary px-6 py-3.5 text-sm font-bold text-on-primary shadow-lg shadow-primary/25 transition-shadow hover:shadow-primary/40"
         >
           Visit project
           <span className="transition-transform duration-300 group-hover:rotate-45">
@@ -117,7 +117,7 @@ function Nav({ index, total, onPrevious, onNext }) {
           type="button"
           onClick={onPrevious}
           aria-label="Previous project"
-          className="flex h-12 w-12 items-center justify-center rounded-full border border-line text-xl text-heading transition-all hover:border-primary hover:bg-primary hover:text-white"
+          className="flex h-12 w-12 items-center justify-center rounded-full border border-line text-xl text-heading transition-all hover:border-primary hover:bg-primary hover:text-on-primary"
         >
           ←
         </button>
@@ -125,7 +125,7 @@ function Nav({ index, total, onPrevious, onNext }) {
           type="button"
           onClick={onNext}
           aria-label="Next project"
-          className="flex h-12 w-12 items-center justify-center rounded-full border border-line text-xl text-heading transition-all hover:border-primary hover:bg-primary hover:text-white"
+          className="flex h-12 w-12 items-center justify-center rounded-full border border-line text-xl text-heading transition-all hover:border-primary hover:bg-primary hover:text-on-primary"
         >
           →
         </button>
@@ -256,7 +256,7 @@ function ModalBody({ project, index, total, onPrevious, onNext }) {
               initial={{ opacity: 0, scale: 0.7 }}
               animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0, scale: 0.7 }}
-              className="absolute bottom-5 right-5 flex h-11 w-11 items-center justify-center rounded-full bg-primary text-lg text-white shadow-xl shadow-primary/30"
+              className="absolute bottom-5 right-5 flex h-11 w-11 items-center justify-center rounded-full bg-primary text-lg text-on-primary shadow-xl shadow-primary/30"
             >
               ↑
             </motion.button>
@@ -301,7 +301,7 @@ export default function WorkModal({
               type="button"
               onClick={onClose}
               aria-label="Close project preview"
-              className="absolute right-4 top-4 z-30 flex h-11 w-11 items-center justify-center rounded-full border border-line bg-card/80 text-xl text-heading backdrop-blur transition-all hover:rotate-90 hover:border-primary hover:bg-primary hover:text-white"
+              className="absolute right-4 top-4 z-30 flex h-11 w-11 items-center justify-center rounded-full border border-line bg-card/80 text-xl text-heading backdrop-blur transition-all hover:rotate-90 hover:border-primary hover:bg-primary hover:text-on-primary"
             >
               ×
             </button>

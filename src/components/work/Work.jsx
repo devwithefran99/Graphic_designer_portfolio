@@ -133,7 +133,7 @@ export default function Work({
   return (
     <section
       id="projects"
-      className="relative overflow-hidden px-4 py-12 sm:px-6 lg:px-8 lg:py-16"
+      className="relative overflow-hidden px-4 py-8 sm:px-6 sm:py-12 lg:px-8 lg:py-16"
     >
       {/* ---------- atmosphere ---------- */}
       <div className="pointer-events-none absolute inset-0 -z-10">
@@ -150,30 +150,30 @@ export default function Work({
               initial={{ opacity: 0, y: 15 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              className="mb-4 flex items-center gap-3 text-xs font-bold uppercase tracking-[4px] text-primary"
+              className="mb-4 flex items-center gap-3 text-xs font-bold uppercase tracking-[3px] text-primary sm:tracking-[4px]"
             >
               <span className="h-px w-8 bg-primary" />
               A Curated Collection
             </motion.p>
 
-           <div className="overflow-hidden pb-2">
-  <motion.h3
-    initial={{ y: 40, opacity: 0 }}
-    whileInView={{ y: 0, opacity: 1 }}
-    viewport={{ once: true, amount: 0.3 }}
-    transition={{ duration: 1, ease }}
-    className="text-5xl font-black leading-[0.95] tracking-[-0.065em] text-heading sm:whitespace-nowrap sm:text-6xl lg:text-7xl xl:text-8xl"
-  >
-    Selected<span className="text-primary"> Works.</span>
-  </motion.h3>
-</div>
+            {/* No overflow-hidden wrapper here: it clipped the shifted title
+                out of view, so on phones the reveal never started. */}
+            <motion.h2
+              initial={{ opacity: 0, y: 24 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.8, ease }}
+              className="section-title"
+            >
+              Selected<span className="text-primary"> Works.</span>
+            </motion.h2>
 
             <motion.p
               initial={{ opacity: 0, y: 15 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ delay: 0.2 }}
-              className="mt-6 max-w-xl text-sm leading-8 text-paragraph sm:text-base"
+              className="mt-4 max-w-xl text-sm leading-7 text-paragraph sm:text-base"
             >
               A collection of visual experiments, creative ideas, and design
               projects crafted across different industries.
@@ -192,7 +192,7 @@ export default function Work({
         </div>
 
         {/* ---------- filter (sliding pill) ---------- */}
-        <div className="mb-8 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+        <div className="mb-8 flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
           <div
             role="tablist"
             className="-mx-4 overflow-x-auto px-4 [scrollbar-width:none] sm:mx-0 sm:px-0 [&::-webkit-scrollbar]:hidden"
@@ -210,8 +210,8 @@ export default function Work({
                       setActiveCategory(tab);
                       setExpanded(false);
                     }}
-                    className={`relative z-10 flex shrink-0 items-center gap-2 whitespace-nowrap rounded-full px-5 py-3 text-sm font-semibold transition-colors duration-300 ${
-                      isActive ? "text-white" : "text-paragraph hover:text-heading"
+                    className={`relative z-10 flex shrink-0 items-center gap-2 whitespace-nowrap rounded-full px-4 py-3 text-sm font-semibold transition-colors duration-300 sm:px-5 ${
+                      isActive ? "text-on-primary" : "text-paragraph hover:text-heading"
                     }`}
                   >
                     {isActive && (
@@ -224,7 +224,7 @@ export default function Work({
                     {tab}
                     <span
                       className={`rounded-full px-2 py-0.5 text-[10px] font-bold tabular-nums ${
-                        isActive ? "bg-white/20" : "bg-primary/10 text-primary"
+                        isActive ? "bg-on-primary/15" : "bg-primary/10 text-primary"
                       }`}
                     >
                       {pad(counts[tab] ?? 0)}
@@ -242,10 +242,13 @@ export default function Work({
           </p>
         </div>
 
-        {/* ---------- gallery wall: staggered columns ---------- */}
+        {/* ---------- gallery grid ---------- */}
         <motion.div
           layout
-          className="grid grid-cols-1 gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-3 lg:gap-x-8 lg:pb-14"
+          className={`grid grid-cols-1 gap-x-6 gap-y-10 sm:grid-cols-2 lg:gap-x-8 lg:gap-y-12 ${
+            // one or two projects fill the row instead of leaving a hole
+            visible.length > 2 ? "lg:grid-cols-3" : ""
+          }`}
         >
           <AnimatePresence mode="popLayout">
             {visible.map((project, index) => (
@@ -253,9 +256,6 @@ export default function Work({
                 key={project.id}
                 project={project}
                 index={index}
-                offsetClass={`${index % 2 === 1 ? "sm:mt-12" : ""} ${
-                  index % 3 === 1 ? "lg:mt-16" : "lg:mt-0"
-                }`}
                 onClick={() => setSelectedId(project.id)}
               />
             ))}
@@ -264,7 +264,7 @@ export default function Work({
 
         {/* ---------- see more / show less ---------- */}
         {(hasMore || expanded) && (
-          <div className="mt-10 flex justify-center lg:mt-2">
+          <div className="mt-10 flex justify-center lg:mt-14">
             <motion.button
               type="button"
               onClick={() => setExpanded((value) => !value)}
@@ -273,12 +273,12 @@ export default function Work({
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.6, ease }}
-              className="group inline-flex items-center gap-3 rounded-full border border-line bg-card/60 px-7 py-4 text-sm font-semibold text-heading backdrop-blur transition-all duration-300 hover:border-primary hover:bg-primary hover:text-white"
+              className="group inline-flex items-center gap-3 rounded-full border border-line bg-card/60 px-7 py-4 text-sm font-semibold text-heading backdrop-blur transition-all duration-300 hover:border-primary hover:bg-primary hover:text-on-primary"
             >
               {expanded ? "Show less" : "See more"}
 
               {!expanded && (
-                <span className="rounded-full bg-primary/10 px-2 py-0.5 text-[10px] font-bold tabular-nums text-primary transition-colors duration-300 group-hover:bg-white/20 group-hover:text-white">
+                <span className="rounded-full bg-primary/10 px-2 py-0.5 text-[10px] font-bold tabular-nums text-primary transition-colors duration-300 group-hover:bg-on-primary/15 group-hover:text-on-primary">
                   {pad(filtered.length - visible.length)}
                 </span>
               )}

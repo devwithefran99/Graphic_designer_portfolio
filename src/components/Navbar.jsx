@@ -12,7 +12,14 @@ import {
   FiSun,
   FiX,
 } from "react-icons/fi";
-import { FaBehance, FaDribbble, FaLinkedinIn } from "react-icons/fa6";
+import {
+  FaBehance,
+  FaFacebookF,
+  FaLinkedinIn,
+  FaPinterestP,
+  FaWhatsapp,
+} from "react-icons/fa6";
+import { SOCIAL_LINKS } from "@/data/socials";
 
 /* ------------------------------------------------------------------ */
 /*  Site config — edit these values, the UI updates automatically     */
@@ -32,10 +39,12 @@ const navLinks = [
 ];
 
 const socials = [
-  { name: "Behance", href: "https://behance.net", Icon: FaBehance },
-  { name: "Dribbble", href: "https://dribbble.com", Icon: FaDribbble },
-  { name: "LinkedIn", href: "https://linkedin.com", Icon: FaLinkedinIn },
-];
+  { name: "WhatsApp", href: SOCIAL_LINKS.whatsapp, Icon: FaWhatsapp },
+  { name: "Facebook", href: SOCIAL_LINKS.facebook, Icon: FaFacebookF },
+  { name: "LinkedIn", href: SOCIAL_LINKS.linkedin, Icon: FaLinkedinIn },
+  { name: "Behance", href: SOCIAL_LINKS.behance, Icon: FaBehance },
+  { name: "Pinterest", href: SOCIAL_LINKS.pinterest, Icon: FaPinterestP },
+].filter((social) => social.href);
 
 /* ------------------------------------------------------------------ */
 /*  Logo                                                              */
@@ -225,7 +234,7 @@ export default function Navbar({ location }) {
       </a>
 
       {/* ================= NAVBAR ================= */}
-      <header className="fixed inset-x-0 top-0 z-50 px-3 pt-3 sm:px-5">
+      <header className="fixed inset-x-0 top-0 z-50 px-4 pt-3 sm:px-6 lg:px-8">
         <div
           className={`
             relative mx-auto flex h-16 w-full max-w-7xl items-center gap-2 rounded-2xl
@@ -285,7 +294,7 @@ export default function Navbar({ location }) {
 
             <ThemeToggle />
 
-            {/* icon only on phones, full label from sm up */}
+            {/* from sm up; phones have it in the menu and in the hero */}
             <a
               href={CV.href}
               download={CV.fileName}
@@ -295,10 +304,10 @@ export default function Navbar({ location }) {
                 text-[11px] font-bold uppercase tracking-[0.1em] text-on-primary
                 shadow-lg shadow-primary/25 transition-all duration-300
                 hover:-translate-y-0.5 hover:bg-primary-hover hover:shadow-xl
-                hover:shadow-primary/35 min-[360px]:flex sm:px-4
+                hover:shadow-primary/35 sm:flex sm:px-4
               "
             >
-              <span className="hidden sm:inline">Download CV</span>
+              <span>Download CV</span>
               <FiDownload
                 size={15}
                 className="transition-transform duration-300 group-hover:translate-y-0.5"
@@ -362,10 +371,14 @@ export default function Navbar({ location }) {
           className={`
             absolute right-0 top-0 flex h-full w-[88%] max-w-[380px] flex-col
             overflow-hidden border-l border-line bg-card
-            shadow-[-24px_0_70px_-30px_rgba(0,0,0,0.55)]
             transition-transform duration-500
             ease-[cubic-bezier(0.22,1,0.36,1)]
-            ${isOpen ? "translate-x-0" : "translate-x-full"}
+            ${
+              // no shadow while closed, it would darken the edge of the page
+              isOpen
+                ? "translate-x-0 shadow-[-24px_0_70px_-30px_rgba(0,0,0,0.55)]"
+                : "translate-x-full"
+            }
           `}
         >
           {/* Panel header */}
@@ -394,7 +407,7 @@ export default function Navbar({ location }) {
                 <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-primary opacity-70" />
                 <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-primary" />
               </span>
-              <span className="text-[9.5px] font-bold uppercase tracking-[0.16em] text-primary">
+              <span className="text-[10px] font-bold uppercase tracking-[0.16em] text-primary">
                 Available for freelance
               </span>
             </div>
@@ -448,7 +461,7 @@ export default function Navbar({ location }) {
                   </span>
 
                   <span className="flex items-center gap-2">
-                    <span className="text-[9px] font-semibold tracking-[0.1em] text-paragraph/40">
+                    <span className="text-[10px] font-semibold tracking-[0.1em] text-paragraph/40">
                       0{index + 1}
                     </span>
                     <FiArrowUpRight
@@ -467,7 +480,7 @@ export default function Navbar({ location }) {
 
           {/* Panel footer */}
           <div className="shrink-0 border-t border-line px-5 pb-6 pt-5">
-            <div className="mb-4 flex items-center gap-2">
+            <div className="mb-4 flex flex-wrap items-center gap-2">
               {socials.map(({ name, href, Icon }) => (
                 <a
                   key={name}
@@ -476,7 +489,7 @@ export default function Navbar({ location }) {
                   rel="noopener noreferrer"
                   aria-label={name}
                   className="
-                    grid h-9 w-9 place-items-center rounded-xl border border-line
+                    grid h-10 w-10 place-items-center rounded-xl border border-line
                     bg-page text-paragraph transition-all duration-300
                     hover:-translate-y-0.5 hover:border-primary/40
                     hover:text-primary-hover
@@ -485,7 +498,7 @@ export default function Navbar({ location }) {
                   <Icon size={15} />
                 </a>
               ))}
-              <span className="ml-auto text-[9px] font-semibold uppercase tracking-[0.14em] text-paragraph/50">
+              <span className="w-full pt-1 text-[10px] font-semibold uppercase tracking-[0.14em] text-paragraph/50">
                 {location ? location.split(",")[0].trim() : "Chattogram"} ·
                 GMT+6
               </span>

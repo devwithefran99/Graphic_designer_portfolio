@@ -15,9 +15,18 @@ export function getMongoClient(): MongoClient {
   }
 
   if (!global._mongoClient) {
-    global._mongoClient = new MongoClient(uri, {
+    const client = new MongoClient(uri, {
       serverSelectionTimeoutMS: 10_000,
     });
+
+    // When connecting fails once (e.g. a slow cold start), the driver leaves
+    // the client closed and every later query fails with "Topology is closed"
+    // until the server restarts. Connecting again brings the client back.
+    client.on("topologyClosed", () => {
+      setTimeout(() => client.connect().catch(() => {}), 1_000).unref();
+    });
+
+    global._mongoClient = client;
   }
 
   return global._mongoClient;

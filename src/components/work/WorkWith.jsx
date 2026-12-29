@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   motion,
   useAnimationFrame,
@@ -50,6 +50,7 @@ function LogoItem({ client, index }) {
   return (
     <Tag
       {...linkProps}
+      data-logo
       className="group relative flex w-[148px] shrink-0 flex-col items-center px-2 sm:w-[188px]"
     >
       {/* logo */}
@@ -59,23 +60,17 @@ function LogoItem({ client, index }) {
           alt={`${client.name} logo`}
           fill
           sizes="(max-width: 640px) 148px, 188px"
-          className="
-            object-contain opacity-60 grayscale
-            transition-[filter,opacity] duration-500 ease-out
-            group-hover:opacity-100 group-hover:grayscale-0
-            dark:opacity-75 dark:brightness-150
-            dark:group-hover:brightness-100
-          "
+          className="object-contain opacity-60 grayscale transition-[filter,opacity] duration-500 ease-out group-hover:opacity-100 group-hover:grayscale-0 group-data-lit:opacity-100 group-data-lit:grayscale-0 dark:opacity-75 dark:brightness-150 dark:group-hover:brightness-100 dark:group-data-lit:opacity-100 dark:group-data-lit:brightness-100"
           style={{ transform: `scale(${client.scale})` }}
         />
       </div>
 
-      {/* name + sector (revealed on hover) */}
+      {/* name + sector (revealed on hover, or when lit on touch screens) */}
       <div className="mt-2 text-center">
-        <p className="text-[9px] font-bold uppercase tracking-[0.18em] text-paragraph/65 transition-colors duration-500 group-hover:text-heading sm:text-[10px]">
+        <p className="text-[10px] font-bold uppercase tracking-[0.14em] text-paragraph/80 transition-colors duration-500 group-hover:text-heading group-data-lit:text-heading">
           {client.name}
         </p>
-        <p className="mt-1 h-3 text-[8px] font-semibold uppercase tracking-[0.16em] text-primary opacity-0 transition-all duration-500 group-hover:opacity-100">
+        <p className="mt-1 h-4 text-[10px] font-semibold uppercase tracking-[0.16em] text-primary opacity-0 transition-all duration-500 group-hover:opacity-100 group-data-lit:opacity-100">
           {client.sector}
         </p>
       </div>
@@ -90,7 +85,7 @@ function LogoItem({ client, index }) {
 
       <span
         aria-hidden
-        className="absolute left-0 top-2 text-[8px] font-bold tabular-nums tracking-widest text-paragraph/25"
+        className="absolute left-0 top-2 text-[10px] font-bold tabular-nums tracking-widest text-paragraph/25"
       >
         {String(index + 1).padStart(2, "0")}
       </span>
@@ -102,6 +97,7 @@ function LogoItem({ client, index }) {
 const MIN_TRACK_PX = 2600; // repeat the set until one copy is wider than a big screen
 const ITEM_PX = 188;
 const MAX_REPEAT = 12;
+const TOUCH_SPEED = 0.6; // slower on touch, so each logo stays lit long enough to read
 
 function MarqueeRow({ items, direction, baseSpeed, paused, active, reduced }) {
   const baseX = useMotionValue(0);
@@ -134,6 +130,35 @@ function MarqueeRow({ items, direction, baseSpeed, paused, active, reduced }) {
   /* x is a percentage of the doubled track, so one full copy = 50% */
   const x = useTransform(baseX, (value) => `${wrap(-50, 0, value)}%`);
 
+  /* Touch screens have no hover: light up whichever logo is crossing the
+     middle of the row. Set straight on the DOM, so nothing re-renders. */
+  const rowRef = useRef(null);
+  const touchRef = useRef(false);
+
+  useEffect(() => {
+    const row = rowRef.current;
+    if (!row || !window.matchMedia("(hover: none)").matches) return;
+
+    touchRef.current = true;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          entry.target.toggleAttribute("data-lit", entry.isIntersecting);
+        });
+      },
+      { root: row, rootMargin: "0px -49.5% 0px -49.5%" }
+    );
+    row
+      .querySelectorAll("[data-logo]")
+      .forEach((logo) => observer.observe(logo));
+
+    return () => {
+      touchRef.current = false;
+      observer.disconnect();
+    };
+  }, [items.length, repeat]);
+
   const directionRef = useRef(1);
   const speedRef = useRef(1);
 
@@ -144,7 +169,8 @@ function MarqueeRow({ items, direction, baseSpeed, paused, active, reduced }) {
     const target = paused ? 0.06 : 1;
     speedRef.current += (target - speedRef.current) * 0.07;
 
-    let moveBy = direction * baseSpeed * speedRef.current * (delta / 1000);
+    const speed = baseSpeed * (touchRef.current ? TOUCH_SPEED : 1);
+    let moveBy = direction * speed * speedRef.current * (delta / 1000);
 
     /* page scroll gives the rail a little extra momentum */
     const velocity = velocityFactor.get();
@@ -158,11 +184,8 @@ function MarqueeRow({ items, direction, baseSpeed, paused, active, reduced }) {
 
   return (
     <div
-      className="
-        relative flex h-[132px] items-center overflow-hidden
-        [mask-image:linear-gradient(to_right,transparent,black_7%,black_93%,transparent)]
-        sm:h-[152px]
-      "
+      ref={rowRef}
+      className="relative flex h-[136px] items-center overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_7%,black_93%,transparent)] sm:h-[156px]"
     >
       <motion.div className="flex w-max will-change-transform" style={{ x }}>
         {[0, 1].map((copy) => (
@@ -227,7 +250,7 @@ export default function WorkWith({ clients }) {
       id="clients"
       ref={sectionRef}
       aria-labelledby="clients-heading"
-      className="relative overflow-hidden border-y border-line/70 py-12 lg:py-16"
+      className="relative overflow-hidden border-y border-line/70 pb-5 pt-8 sm:py-12 lg:py-16"
     >
       {/* ---------- quiet background ---------- */}
       <div className="pointer-events-none absolute inset-0 -z-10">
@@ -245,11 +268,11 @@ export default function WorkWith({ clients }) {
         viewport={{ once: true, margin: "-80px" }}
         className="mx-auto max-w-7xl"
       >
-        <div className="flex flex-col gap-10 lg:flex-row lg:items-end lg:justify-between">
+        <div className="flex flex-col gap-7 lg:flex-row lg:items-end lg:justify-between">
           <div>
             <motion.p
               variants={headerItem}
-              className="mb-4 flex items-center gap-3 text-xs font-bold uppercase tracking-[4px] text-primary"
+              className="mb-4 flex items-center gap-3 text-xs font-bold uppercase tracking-[3px] text-primary sm:tracking-[4px]"
             >
               <span className="h-px w-8 bg-primary" />
               Client Roster
@@ -258,7 +281,7 @@ export default function WorkWith({ clients }) {
             <motion.h2
               id="clients-heading"
               variants={headerItem}
-              className="whitespace-nowrap font-display text-4xl font-black tracking-[-0.055em] text-heading sm:text-6xl lg:text-7xl"
+              className="section-title"
             >
               Worked<span className="text-primary"> With.</span>
             </motion.h2>
@@ -266,15 +289,15 @@ export default function WorkWith({ clients }) {
 
           <motion.div
             variants={headerItem}
-            className="flex items-end gap-6 lg:border-l lg:border-line lg:pl-10"
+            className="flex items-center gap-6 lg:border-l lg:border-line lg:pl-10"
           >
-            <span className="font-display text-5xl font-black leading-[0.8] tracking-[-0.06em] text-heading sm:text-6xl">
+            <span className="text-5xl font-black leading-[0.8] tracking-[-0.06em] text-heading sm:text-6xl">
               {totalLabel}
               <span className="text-primary">.</span>
             </span>
 
             <div className="max-w-[250px] border-l border-line pl-5">
-              <p className="text-[9px] font-bold uppercase tracking-[0.2em] text-primary sm:text-[10px]">
+              <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-primary sm:text-[10px]">
                 Brands &amp; Businesses
               </p>
               <p className="mt-2 text-xs leading-6 text-paragraph sm:text-sm">
@@ -290,8 +313,9 @@ export default function WorkWith({ clients }) {
       {/* ---------- rails ---------- */}
       <div
         className="relative mt-8 lg:mt-10"
-        onMouseEnter={() => setPaused(true)}
-        onMouseLeave={() => setPaused(false)}
+        // mouse only: a tap would otherwise leave the rows stuck in slow motion
+        onPointerEnter={(e) => e.pointerType === "mouse" && setPaused(true)}
+        onPointerLeave={() => setPaused(false)}
       >
         {topRow.length > 0 && (
           <motion.div
@@ -315,7 +339,7 @@ export default function WorkWith({ clients }) {
           <div className="px-4 sm:px-6 lg:px-8">
             <div className="relative mx-auto flex max-w-7xl items-center gap-4">
               <span className="h-px flex-1 bg-line/80" />
-              <span className="text-[8px] font-bold uppercase tracking-[0.3em] text-paragraph/40">
+              <span className="text-[10px] font-bold uppercase tracking-[0.3em] text-paragraph/40">
                 Selected Collaborations
               </span>
               <span className="h-px flex-1 bg-line/80" />
@@ -345,13 +369,13 @@ export default function WorkWith({ clients }) {
       {/* ---------- footnote ---------- */}
       <div className="mt-8 px-4 sm:mt-10 sm:px-6 lg:px-8">
         <div className="mx-auto flex max-w-7xl flex-col items-start justify-between gap-4 sm:flex-row sm:items-center">
-          <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-paragraph/45">
+          <p className="hidden text-[10px] font-semibold uppercase tracking-[0.2em] text-paragraph/60 [@media(hover:hover)]:block">
             Hover to take a closer look
           </p>
 
           <a
             href="#contact"
-            className="group flex items-center gap-3 text-sm font-bold text-primary"
+            className="group flex items-center gap-3 py-2 text-sm font-bold text-primary"
           >
             Let&apos;s add yours
             <span className="transition-transform duration-300 group-hover:translate-x-2">

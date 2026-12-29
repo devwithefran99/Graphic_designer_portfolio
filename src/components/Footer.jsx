@@ -8,7 +8,14 @@ import {
   FiMail,
   FiMapPin,
 } from "react-icons/fi";
-import { FaBehance, FaDribbble, FaLinkedinIn } from "react-icons/fa6";
+import {
+  FaBehance,
+  FaFacebookF,
+  FaLinkedinIn,
+  FaPinterestP,
+  FaWhatsapp,
+} from "react-icons/fa6";
+import { SOCIAL_LINKS } from "@/data/socials";
 import LogoMark from "@/components/LogoMark";
 
 /* ------------------------------------------------------------------ */
@@ -34,10 +41,12 @@ const serviceLinks = [
 ];
 
 const socials = [
-  { name: "Behance", href: "https://behance.net", Icon: FaBehance },
-  { name: "Dribbble", href: "https://dribbble.com", Icon: FaDribbble },
-  { name: "LinkedIn", href: "https://linkedin.com", Icon: FaLinkedinIn },
-];
+  { name: "WhatsApp", href: SOCIAL_LINKS.whatsapp, Icon: FaWhatsapp },
+  { name: "Facebook", href: SOCIAL_LINKS.facebook, Icon: FaFacebookF },
+  { name: "LinkedIn", href: SOCIAL_LINKS.linkedin, Icon: FaLinkedinIn },
+  { name: "Behance", href: SOCIAL_LINKS.behance, Icon: FaBehance },
+  { name: "Pinterest", href: SOCIAL_LINKS.pinterest, Icon: FaPinterestP },
+].filter((social) => social.href);
 
 const fade = {
   hidden: { opacity: 0, y: 24 },
@@ -83,7 +92,7 @@ export default function Footer({
         <div className="mx-auto max-w-7xl">
 
         {/* ================= CTA BAND ================= */}
-        <div className="flex flex-col gap-9 border-b border-line/70 py-12 lg:flex-row lg:items-end lg:justify-between lg:py-16">
+        <div className="flex flex-col gap-7 border-b border-line/70 py-8 sm:gap-9 sm:py-12 lg:flex-row lg:items-end lg:justify-between lg:py-16">
 
           <motion.div
             initial="hidden"
@@ -91,12 +100,12 @@ export default function Footer({
             viewport={{ once: true, amount: 0.3 }}
             variants={fade}
           >
-            <p className="mb-4 flex items-center gap-3 text-xs font-bold uppercase tracking-[4px] text-primary">
+            <p className="mb-4 flex items-center gap-3 text-xs font-bold uppercase tracking-[3px] text-primary sm:tracking-[4px]">
               <span className="h-px w-8 bg-primary" />
               Open for collaborations
             </p>
 
-            <h2 className="max-w-3xl text-4xl font-black leading-[1.04] tracking-[-0.04em] text-heading sm:text-5xl lg:text-6xl">
+            <h2 className="section-title max-w-3xl">
               Let&apos;s create something
               <br className="hidden sm:block" />{" "}
               <span className="bg-gradient-to-r from-primary via-teal-500 to-cyan-400 bg-clip-text text-transparent">
@@ -120,7 +129,7 @@ export default function Footer({
             </span>
 
             <span>
-              <span className="block text-[9px] font-bold uppercase tracking-[0.16em] text-paragraph/60">
+              <span className="block text-[10px] font-bold uppercase tracking-[0.16em] text-paragraph/60">
                 Have a project?
               </span>
               <span className="mt-0.5 block text-sm font-bold text-heading transition-colors duration-300 group-hover:text-primary">
@@ -131,7 +140,7 @@ export default function Footer({
         </div>
 
         {/* ================= MAIN GRID ================= */}
-        <div className="grid grid-cols-1 gap-10 py-10 sm:grid-cols-2 lg:grid-cols-[1.6fr_0.8fr_0.8fr_1.15fr] lg:gap-10 lg:py-12">
+        <div className="grid grid-cols-2 gap-x-6 gap-y-8 py-8 sm:gap-y-10 sm:py-10 lg:grid-cols-[1.3fr_0.7fr_0.8fr_1.4fr] lg:gap-10 xl:grid-cols-[1.6fr_0.8fr_0.8fr_1.15fr] lg:py-12">
 
           {/* Brand */}
           <motion.div
@@ -139,7 +148,7 @@ export default function Footer({
             whileInView="visible"
             viewport={{ once: true, amount: 0.2 }}
             variants={fade}
-            className="sm:col-span-2 lg:col-span-1"
+            className="col-span-2 lg:col-span-1"
           >
             <a
               href="#home"
@@ -148,7 +157,7 @@ export default function Footer({
             >
               <LogoMark className="h-10 w-auto shrink-0 origin-left transition-transform duration-500 group-hover:scale-105" />
 
-              <span className="mt-2 text-[9px] font-semibold uppercase tracking-[0.16em] text-paragraph/70">
+              <span className="mt-2 text-[10px] font-semibold uppercase tracking-[0.16em] text-paragraph/70">
                 Graphic &amp; UX/UI Designer
               </span>
             </a>
@@ -157,16 +166,6 @@ export default function Footer({
               Designing brands, interfaces, and digital experiences with
               clarity, purpose, and a little bit of magic.
             </p>
-
-            <div className="mt-6 inline-flex items-center gap-2.5 rounded-full border border-primary/20 bg-primary/5 px-3.5 py-2">
-              <span className="relative flex h-1.5 w-1.5">
-                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-primary opacity-70" />
-                <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-primary shadow-[0_0_8px_var(--primary)]" />
-              </span>
-              <span className="text-[9px] font-bold uppercase tracking-[0.16em] text-paragraph">
-                Available for freelance
-              </span>
-            </div>
 
             <div className="mt-7 flex items-center gap-2">
               {socials.map(({ name, href, Icon }) => (
@@ -194,12 +193,12 @@ export default function Footer({
           >
             <ColumnHeading>Explore</ColumnHeading>
 
-            <ul className="space-y-3">
+            <ul className="-my-1.5 space-y-1">
               {navLinks.map((link) => (
                 <li key={link.name}>
                   <a
                     href={link.href}
-                    className="group inline-flex items-center gap-2 text-sm text-paragraph transition-colors duration-300 hover:text-primary"
+                    className="group inline-flex items-center gap-2 py-1.5 text-sm text-paragraph transition-colors duration-300 hover:text-primary"
                   >
                     <span className="h-1 w-1 rounded-full bg-line transition-colors duration-300 group-hover:bg-primary" />
                     {link.name}
@@ -218,12 +217,12 @@ export default function Footer({
           >
             <ColumnHeading>Services</ColumnHeading>
 
-            <ul className="space-y-3">
+            <ul className="-my-1.5 space-y-1">
               {serviceLinks.map((service) => (
                 <li key={service}>
                   <a
                     href="#services"
-                    className="group inline-flex items-center gap-2 text-sm text-paragraph transition-colors duration-300 hover:text-primary"
+                    className="group inline-flex items-center gap-2 py-1.5 text-sm text-paragraph transition-colors duration-300 hover:text-primary"
                   >
                     <span className="h-1 w-1 rounded-full bg-line transition-colors duration-300 group-hover:bg-primary" />
                     {service}
@@ -239,7 +238,7 @@ export default function Footer({
             whileInView="visible"
             viewport={{ once: true, amount: 0.2 }}
             variants={fade}
-            className="sm:col-span-2 lg:col-span-1"
+            className="col-span-2 lg:col-span-1"
           >
             <ColumnHeading>Get in touch</ColumnHeading>
 
@@ -252,7 +251,7 @@ export default function Footer({
               </span>
 
               <span className="min-w-0">
-                <span className="block text-[9px] font-bold uppercase tracking-[0.16em] text-paragraph/60">
+                <span className="block text-[10px] font-bold uppercase tracking-[0.16em] text-paragraph/60">
                   Email
                 </span>
                 <span className="mt-1 block break-all text-sm font-semibold text-heading transition-colors duration-300 group-hover:text-primary">
@@ -304,7 +303,7 @@ export default function Footer({
           <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 py-6 sm:flex-row">
 
           <p className="text-xs text-paragraph/60">
-            © {new Date().getFullYear()} Ekram Hossen. All rights reserved.
+            © {new Date().getFullYear()} Ekram Husain. All rights reserved.
           </p>
 
           <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-3">
@@ -325,7 +324,7 @@ export default function Footer({
             <a
               href="#home"
               aria-label="Back to top"
-              className="group grid h-9 w-9 place-items-center rounded-full border border-line bg-card text-paragraph transition-all duration-300 hover:-translate-y-0.5 hover:border-primary/40 hover:text-primary"
+              className="group grid h-10 w-10 place-items-center rounded-full border border-line bg-card text-paragraph transition-all duration-300 hover:-translate-y-0.5 hover:border-primary/40 hover:text-primary"
             >
               <FiArrowUp
                 size={15}

@@ -66,7 +66,7 @@ function TiltCard({ item }) {
         onMouseMove={onMove}
         onMouseLeave={onLeave}
         style={{ rotateX: rx, rotateY: ry, transformStyle: "preserve-3d" }}
-        className="group relative overflow-hidden rounded-3xl border border-line bg-card/80 p-6 shadow-xl shadow-black/5 backdrop-blur transition-colors duration-300 hover:border-primary/50 sm:p-7"
+        className="group relative overflow-hidden rounded-3xl border border-line bg-card/80 p-5 shadow-xl min-[380px]:p-6 shadow-black/5 backdrop-blur transition-colors duration-300 hover:border-primary/50 sm:p-7"
       >
         {/* cursor glare */}
         <motion.div
@@ -82,7 +82,7 @@ function TiltCard({ item }) {
           {/* icon floats toward the camera */}
           <div
             style={{ transform: "translateZ(42px)" }}
-            className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-primary text-white shadow-lg shadow-primary/30"
+            className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-primary text-on-primary shadow-lg shadow-primary/30"
           >
             <Icon size={21} />
           </div>
@@ -97,17 +97,19 @@ function TiltCard({ item }) {
             </p>
 
             <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2">
-              <span className="inline-flex items-center gap-2 rounded-full border border-primary/25 bg-primary/10 px-3 py-1 text-[11px] font-semibold text-primary">
-                {isLive(item.when) ? (
-                  <span className="relative flex h-1.5 w-1.5">
-                    <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-primary opacity-70" />
-                    <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-primary" />
-                  </span>
-                ) : (
-                  <FiCalendar size={12} />
-                )}
-                {item.when || "Experience"}
-              </span>
+              {item.when && (
+                <span className="inline-flex items-center gap-2 rounded-full border border-primary/25 bg-primary/10 px-3 py-1 text-[11px] font-semibold text-primary">
+                  {isLive(item.when) ? (
+                    <span className="relative flex h-1.5 w-1.5">
+                      <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-primary opacity-70" />
+                      <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-primary" />
+                    </span>
+                  ) : (
+                    <FiCalendar size={12} />
+                  )}
+                  {item.when}
+                </span>
+              )}
 
               <span className="inline-flex items-start gap-1.5 text-xs leading-5 text-paragraph/80">
                 <FiMapPin className="mt-0.5 shrink-0 text-primary" size={13} />
@@ -254,7 +256,7 @@ export default function EducationExperience({
   return (
     <section
       id="experience"
-      className="relative isolate overflow-hidden px-4 py-12 sm:px-6 lg:px-8 lg:py-16"
+      className="relative isolate overflow-hidden px-4 py-8 sm:px-6 sm:py-12 lg:px-8 lg:py-16"
     >
       {/* ---------- atmosphere ---------- */}
       <div className="pointer-events-none absolute inset-0 -z-10">
@@ -277,12 +279,12 @@ export default function EducationExperience({
           className="mb-8 flex flex-col items-start justify-between gap-8 lg:mb-10 lg:flex-row lg:items-end"
         >
           <div>
-            <p className="mb-4 flex items-center gap-3 text-xs font-bold uppercase tracking-[4px] text-primary">
+            <p className="mb-4 flex items-center gap-3 text-xs font-bold uppercase tracking-[3px] text-primary sm:tracking-[4px]">
               <span className="h-px w-8 bg-primary" />
               My journey
             </p>
 
-            <h2 className="text-3xl font-black tracking-tight text-heading sm:text-5xl">
+            <h2 className="section-title">
               Education &amp; Experience
               <span className="text-primary">.</span>
             </h2>
@@ -309,8 +311,8 @@ export default function EducationExperience({
                   aria-selected={active}
                   type="button"
                   onClick={() => setTab(id)}
-                  className={`relative z-10 flex items-center gap-2 rounded-full px-5 py-3 text-sm font-semibold transition-colors duration-300 sm:px-6 ${
-                    active ? "text-white" : "text-paragraph hover:text-heading"
+                  className={`relative z-10 flex items-center gap-2 rounded-full px-3.5 py-3 text-sm font-semibold transition-colors duration-300 min-[380px]:px-4 sm:px-6 ${
+                    active ? "text-on-primary" : "text-paragraph hover:text-heading"
                   }`}
                 >
                   {active && (
@@ -320,11 +322,11 @@ export default function EducationExperience({
                       className="absolute inset-0 -z-10 rounded-full bg-primary shadow-lg shadow-primary/30"
                     />
                   )}
-                  <Icon size={16} />
+                  <Icon size={16} className="max-[359px]:hidden" />
                   {label}
                   <span
                     className={`rounded-full px-2 py-0.5 text-[10px] font-bold ${
-                      active ? "bg-white/20" : "bg-primary/10 text-primary"
+                      active ? "bg-on-primary/15" : "bg-primary/10 text-primary"
                     }`}
                   >
                     {String(data[id].length).padStart(2, "0")}

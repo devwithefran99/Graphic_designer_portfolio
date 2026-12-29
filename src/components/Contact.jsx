@@ -10,7 +10,14 @@ import {
   FiMapPin,
   FiSend,
 } from "react-icons/fi";
-import { FaBehance, FaDribbble, FaLinkedinIn } from "react-icons/fa6";
+import {
+  FaBehance,
+  FaFacebookF,
+  FaLinkedinIn,
+  FaPinterestP,
+  FaWhatsapp,
+} from "react-icons/fa6";
+import { SOCIAL_LINKS } from "@/data/socials";
 
 /* ------------------------------------------------------------------ */
 /*  Contact config — defaults, overridden from dashboard settings     */
@@ -19,10 +26,12 @@ const DEFAULT_EMAIL = "ekramhusain60@gmail.com";
 const DEFAULT_LOCATION = "Chattogram, Bangladesh";
 
 const socials = [
-  { name: "Behance", href: "https://behance.net", Icon: FaBehance },
-  { name: "Dribbble", href: "https://dribbble.com", Icon: FaDribbble },
-  { name: "LinkedIn", href: "https://linkedin.com", Icon: FaLinkedinIn },
-];
+  { name: "WhatsApp", href: SOCIAL_LINKS.whatsapp, Icon: FaWhatsapp },
+  { name: "Facebook", href: SOCIAL_LINKS.facebook, Icon: FaFacebookF },
+  { name: "LinkedIn", href: SOCIAL_LINKS.linkedin, Icon: FaLinkedinIn },
+  { name: "Behance", href: SOCIAL_LINKS.behance, Icon: FaBehance },
+  { name: "Pinterest", href: SOCIAL_LINKS.pinterest, Icon: FaPinterestP },
+].filter((social) => social.href);
 
 const projectTypes = [
   "Brand Identity",
@@ -147,19 +156,19 @@ export default function Contact({
   };
 
   const fieldClass = (field) =>
-    `w-full rounded-xl border bg-page px-4 py-3.5 text-sm text-heading placeholder:text-paragraph/50 transition-all duration-300 focus:outline-none focus:ring-4 ${
+    `w-full rounded-xl border bg-page px-4 py-3 text-base text-heading sm:py-3.5 sm:text-sm placeholder:text-paragraph/50 transition-all duration-300 focus:outline-none focus:ring-4 ${
       errors[field]
         ? "border-red-400/70 focus:border-red-400 focus:ring-red-400/10"
         : "border-line focus:border-primary focus:ring-primary/10"
     }`;
 
   const labelClass =
-    "mb-2 block text-[10px] font-bold uppercase tracking-[0.18em] text-paragraph";
+    "mb-2 block text-[11px] font-bold uppercase tracking-[0.18em] text-paragraph";
 
   return (
     <section
       id="contact"
-      className="relative isolate overflow-hidden px-4 py-12 sm:px-6 lg:px-8 lg:py-16"
+      className="relative isolate overflow-hidden px-4 py-8 sm:px-6 sm:py-12 lg:px-8 lg:py-16"
     >
       {/* Background decoration */}
       <div className="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
@@ -181,12 +190,12 @@ export default function Contact({
           className="mb-8 flex flex-col justify-between gap-6 lg:mb-10 lg:flex-row lg:items-end"
         >
           <div>
-            <p className="mb-4 flex items-center gap-3 text-xs font-bold uppercase tracking-[4px] text-primary">
+            <p className="mb-4 flex items-center gap-3 text-xs font-bold uppercase tracking-[3px] text-primary sm:tracking-[4px]">
               <span className="h-px w-8 bg-primary" />
               GET IN TOUCH
             </p>
 
-            <h2 className="text-4xl font-black tracking-[-0.04em] text-heading sm:text-5xl lg:text-6xl">
+            <h2 className="section-title">
               Let&apos;s Talk<span className="text-primary">.</span>
             </h2>
           </div>
@@ -206,7 +215,7 @@ export default function Contact({
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.2 }}
             transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
-            className="relative overflow-hidden rounded-[28px] border border-white/10 bg-gradient-to-br from-[#0f766e] via-[#115e59] to-[#0b3f3b] p-7 text-white shadow-2xl shadow-primary/20 sm:p-9 lg:p-10"
+            className="relative overflow-hidden rounded-[28px] border border-white/10 bg-gradient-to-br from-[#0f766e] via-[#115e59] to-[#0b3f3b] p-5 text-white min-[380px]:p-6 shadow-2xl shadow-primary/20 sm:p-9 lg:p-10"
           >
             {/* Panel decoration */}
             <div className="pointer-events-none absolute -right-16 -top-16 h-56 w-56 rounded-full bg-white/10 blur-[70px]" />
@@ -219,7 +228,7 @@ export default function Contact({
               aria-hidden="true"
               animate={{ rotate: 360 }}
               transition={{ duration: 22, repeat: Infinity, ease: "linear" }}
-              className="pointer-events-none absolute right-7 top-7 text-2xl text-white/25"
+              className="pointer-events-none absolute right-7 top-7 text-2xl text-white/25 max-[379px]:hidden"
             >
               ✳
             </motion.span>
@@ -233,7 +242,7 @@ export default function Contact({
                   <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-300" />
                 </span>
 
-                <span className="text-[10px] font-semibold uppercase tracking-[0.16em] text-white/80">
+                <span className="text-[10px] font-semibold uppercase tracking-[0.1em] text-white/80 sm:tracking-[0.16em]">
                   Available for new projects
                 </span>
               </div>
@@ -253,21 +262,21 @@ export default function Contact({
               </p>
 
               {/* Details */}
-              <div className="mt-8 space-y-3">
+              <div className="mb-7 mt-8 space-y-3">
 
                 {/* Email */}
-                <div className="group flex items-center gap-4 rounded-2xl border border-white/10 bg-white/[0.06] p-4 backdrop-blur-sm transition-colors duration-300 hover:bg-white/[0.1]">
-                  <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-white/10 text-white transition-transform duration-300 group-hover:-rotate-6">
+                <div className="group flex items-center gap-3 rounded-2xl border border-white/10 bg-white/[0.06] p-3 sm:gap-4 sm:p-4 backdrop-blur-sm transition-colors duration-300 hover:bg-white/[0.1]">
+                  <span className="grid h-10 w-10 shrink-0 sm:h-11 sm:w-11 place-items-center rounded-xl bg-white/10 text-white transition-transform duration-300 group-hover:-rotate-6">
                     <FiMail size={19} />
                   </span>
 
                   <div className="min-w-0">
-                    <p className="text-[9px] font-bold uppercase tracking-[0.18em] text-white/50">
+                    <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-white/50">
                       Email
                     </p>
                     <a
                       href={`mailto:${EMAIL}`}
-                      className="mt-1 block truncate text-sm font-semibold text-white transition-colors hover:text-emerald-200"
+                      className="mt-1 block text-[13px] font-semibold [overflow-wrap:anywhere] sm:text-sm text-white transition-colors hover:text-emerald-200"
                     >
                       {EMAIL}
                     </a>
@@ -277,7 +286,7 @@ export default function Contact({
                     type="button"
                     onClick={handleCopy}
                     aria-label={copied ? "Email copied" : "Copy email address"}
-                    className="relative ml-auto grid h-9 w-9 shrink-0 place-items-center rounded-lg border border-white/15 bg-white/5 text-white/70 transition-all duration-300 hover:border-white/40 hover:bg-white/15 hover:text-white"
+                    className="relative ml-auto grid h-10 w-10 shrink-0 place-items-center rounded-lg border border-white/15 bg-white/5 text-white/70 transition-all duration-300 hover:border-white/40 hover:bg-white/15 hover:text-white"
                   >
                     <AnimatePresence mode="wait" initial={false}>
                       <motion.span
@@ -305,13 +314,13 @@ export default function Contact({
                 </div>
 
                 {/* Location */}
-                <div className="group flex items-center gap-4 rounded-2xl border border-white/10 bg-white/[0.06] p-4 backdrop-blur-sm transition-colors duration-300 hover:bg-white/[0.1]">
-                  <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-white/10 text-white transition-transform duration-300 group-hover:-rotate-6">
+                <div className="group flex items-center gap-3 rounded-2xl border border-white/10 bg-white/[0.06] p-3 sm:gap-4 sm:p-4 backdrop-blur-sm transition-colors duration-300 hover:bg-white/[0.1]">
+                  <span className="grid h-10 w-10 shrink-0 sm:h-11 sm:w-11 place-items-center rounded-xl bg-white/10 text-white transition-transform duration-300 group-hover:-rotate-6">
                     <FiMapPin size={19} />
                   </span>
 
                   <div>
-                    <p className="text-[9px] font-bold uppercase tracking-[0.18em] text-white/50">
+                    <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-white/50">
                       Based in
                     </p>
                     <p className="mt-1 text-sm font-semibold text-white">
@@ -321,13 +330,13 @@ export default function Contact({
                 </div>
 
                 {/* Response time */}
-                <div className="group flex items-center gap-4 rounded-2xl border border-white/10 bg-white/[0.06] p-4 backdrop-blur-sm transition-colors duration-300 hover:bg-white/[0.1]">
-                  <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-white/10 text-white transition-transform duration-300 group-hover:-rotate-6">
+                <div className="group flex items-center gap-3 rounded-2xl border border-white/10 bg-white/[0.06] p-3 sm:gap-4 sm:p-4 backdrop-blur-sm transition-colors duration-300 hover:bg-white/[0.1]">
+                  <span className="grid h-10 w-10 shrink-0 sm:h-11 sm:w-11 place-items-center rounded-xl bg-white/10 text-white transition-transform duration-300 group-hover:-rotate-6">
                     <FiClock size={19} />
                   </span>
 
                   <div>
-                    <p className="text-[9px] font-bold uppercase tracking-[0.18em] text-white/50">
+                    <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-white/50">
                       Response time
                     </p>
                     <p className="mt-1 text-sm font-semibold text-white">
@@ -338,8 +347,8 @@ export default function Contact({
               </div>
 
               {/* Socials */}
-              <div className="mt-auto flex items-center justify-between gap-4 border-t border-white/10 pt-7 sm:pt-8">
-                <p className="text-[9px] font-bold uppercase tracking-[0.18em] text-white/50">
+              <div className="mt-auto flex flex-wrap items-center justify-between gap-4 border-t border-white/10 pt-7 sm:pt-8">
+                <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-white/50">
                   Follow along
                 </p>
 
@@ -372,7 +381,7 @@ export default function Contact({
               delay: 0.1,
               ease: [0.22, 1, 0.36, 1],
             }}
-            className="relative rounded-[28px] border border-line bg-card p-6 shadow-xl shadow-black/5 sm:p-8 lg:p-10"
+            className="relative rounded-[28px] border border-line bg-card p-5 shadow-xl shadow-black/5 min-[380px]:p-6 sm:p-9 lg:p-10"
           >
             <AnimatePresence mode="wait" initial={false}>
               {status === "success" ? (
@@ -542,7 +551,7 @@ export default function Contact({
                               type="button"
                               onClick={() => setProjectType(type)}
                               aria-pressed={isActive}
-                              className={`rounded-full border px-3.5 py-2 text-xs font-semibold transition-all duration-300 ${
+                              className={`rounded-full border px-4 py-2.5 text-xs font-semibold transition-all duration-300 ${
                                 isActive
                                   ? "border-primary bg-primary text-on-primary shadow-md shadow-primary/20"
                                   : "border-line bg-page text-paragraph hover:-translate-y-0.5 hover:border-primary/40 hover:text-primary"
@@ -564,7 +573,7 @@ export default function Contact({
                       <textarea
                         id="message"
                         name="message"
-                        rows={5}
+                        rows={6}
                         maxLength={5000}
                         placeholder="Tell me about your goals, timeline, and anything that inspires the idea…"
                         value={form.message}

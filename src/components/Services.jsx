@@ -122,7 +122,7 @@ export default function Services({ services }) {
       className="relative"
       style={{ height: `${total * 100}svh` }}
     >
-      <div className="sticky top-0 flex h-[100svh] items-center overflow-hidden px-4 py-6 sm:px-6 sm:py-8 lg:px-8">
+      <div className="sticky top-0 flex h-[100svh] items-center overflow-hidden px-4 pb-24 pt-20 sm:px-6 sm:pb-[104px] sm:pt-[92px] lg:px-8">
         {/* ---------- quiet atmosphere ---------- */}
         <div className="pointer-events-none absolute inset-0 -z-10">
           <div className="absolute -right-40 top-10 h-96 w-96 rounded-full bg-primary/10 blur-[130px]" />
@@ -131,14 +131,14 @@ export default function Services({ services }) {
 
         <div className="mx-auto w-full max-w-7xl">
           {/* ---------- heading ---------- */}
-          <div className="mb-6 flex items-end justify-between sm:mb-8">
+          <div className="mb-4 flex items-end justify-between gap-6 sm:mb-8">
             <div>
-              <p className="mb-4 flex items-center gap-3 text-xs font-bold uppercase tracking-[4px] text-primary">
+              <p className="mb-3 flex items-center gap-3 text-xs font-bold uppercase tracking-[3px] text-primary sm:tracking-[4px]">
                 <span className="h-px w-8 bg-primary" />
                 What I do
               </p>
 
-              <h2 className="text-3xl font-black tracking-tight text-heading sm:text-4xl lg:text-5xl">
+              <h2 className="section-title">
                 My Services<span className="text-primary">.</span>
               </h2>
             </div>
@@ -195,7 +195,7 @@ export default function Services({ services }) {
 
             {/* ---------- stacked cards ---------- */}
             <div
-              className="relative h-[min(430px,54svh)] sm:h-[400px]"
+              className="relative h-[clamp(270px,calc(100svh-345px),480px)] sm:h-[clamp(310px,calc(100svh-430px),400px)]"
               style={{ perspective: 1400 }}
             >
               {items.map((service, index) => {
@@ -225,7 +225,7 @@ export default function Services({ services }) {
                     }}
                     className="absolute inset-0"
                   >
-                    <div className="relative flex h-full flex-col justify-between overflow-hidden rounded-[1.75rem] border border-line bg-card p-6 shadow-2xl shadow-black/10 sm:p-10 lg:p-12">
+                    <div className="relative flex h-full flex-col justify-between overflow-hidden rounded-[1.75rem] border border-line bg-card p-5 shadow-2xl shadow-black/10 min-[380px]:p-6 sm:p-8 xl:p-10">
                       {/* soft spotlight */}
                       <div className="pointer-events-none absolute -right-20 -top-24 h-80 w-80 rounded-full bg-primary/10 blur-3xl" />
 
@@ -245,12 +245,12 @@ export default function Services({ services }) {
 
                       {/* top row */}
                       <div className="relative flex items-center justify-between gap-4">
-                        <span className="flex items-center gap-3 text-[10px] font-bold uppercase tracking-[3px] text-paragraph sm:text-xs">
+                        <span className="flex items-center gap-3 text-[10px] font-bold uppercase tracking-[1.5px] text-paragraph sm:text-xs sm:tracking-[3px]">
                           <span className="h-1.5 w-1.5 rounded-full bg-primary" />
                           {service.category}
                         </span>
 
-                        <span className="text-sm font-bold tabular-nums text-paragraph">
+                        <span className="shrink-0 text-sm font-bold tabular-nums text-paragraph">
                           {service.number}{" "}
                           <span className="text-paragraph/40">/ {totalLabel}</span>
                         </span>
@@ -275,7 +275,7 @@ export default function Services({ services }) {
                                 delay: isActive ? 0.12 : 0,
                                 ease,
                               }}
-                              className="text-3xl font-black leading-[1.05] tracking-tight text-heading sm:text-5xl"
+                              className="text-2xl font-black leading-[1.1] tracking-tight text-heading min-[380px]:text-3xl sm:text-4xl xl:text-5xl"
                             >
                               {service.title}
                             </motion.h3>
@@ -291,7 +291,7 @@ export default function Services({ services }) {
                               delay: isActive ? 0.26 : 0,
                               ease,
                             }}
-                            className="mt-4 max-w-xl text-sm leading-7 text-paragraph sm:mt-5 sm:text-base"
+                            className="mt-3 max-w-xl text-sm leading-6 text-paragraph min-[380px]:leading-7 sm:mt-4 sm:text-base"
                           >
                             {service.description}
                           </motion.p>
@@ -310,7 +310,7 @@ export default function Services({ services }) {
                             delay: isActive ? 0.36 : 0,
                             ease,
                           }}
-                          className="flex flex-wrap gap-x-6 gap-y-2 border-t border-line pt-4 text-[10px] font-semibold uppercase tracking-[2px] text-paragraph sm:text-xs"
+                          className="flex flex-wrap gap-x-4 gap-y-2 border-t border-line pt-4 text-[10px] font-semibold uppercase tracking-[1px] sm:gap-x-6 sm:tracking-[2px] text-paragraph sm:text-xs"
                         >
                           {service.tags.map((tag) => (
                             <li key={tag} className="flex items-center gap-2">
@@ -324,7 +324,7 @@ export default function Services({ services }) {
                           <a
                             href={service.href}
                             aria-label={`Learn more about ${service.title}`}
-                            className="group hidden h-12 w-12 shrink-0 items-center justify-center rounded-full border border-line text-lg text-heading transition-all duration-300 hover:border-primary hover:bg-primary hover:text-white sm:flex"
+                            className="group hidden h-12 w-12 shrink-0 items-center justify-center rounded-full border border-line text-lg text-heading transition-all duration-300 hover:border-primary hover:bg-primary hover:text-on-primary sm:flex"
                           >
                             <span className="transition-transform duration-300 group-hover:rotate-45">
                               ↗
@@ -340,7 +340,7 @@ export default function Services({ services }) {
           </div>
 
           {/* ---------- progress ---------- */}
-          <div className="mt-10 sm:mt-12">
+          <div className="mt-8 sm:mt-12">
             <div className="relative h-px w-full bg-line">
               <motion.div
                 className="absolute inset-y-0 left-0 h-[2px] w-full origin-left -translate-y-px rounded-full bg-primary"
@@ -348,16 +348,16 @@ export default function Services({ services }) {
               />
             </div>
 
-            <div className="mt-4 flex items-center justify-between">
+            <div className="mt-1 flex items-center justify-between">
               {/* dots only on small screens (desktop has the index list) */}
-              <div className="flex items-center gap-2 lg:invisible">
+              <div className="-ml-1 flex items-center lg:invisible">
                 {items.map((service, index) => (
                   <button
                     key={`${service.number}-dot`}
                     type="button"
                     onClick={() => goTo(index)}
                     aria-label={`Go to ${service.title}`}
-                    className="py-2"
+                    className="px-1 py-4"
                   >
                     <span
                       className={`block h-1 rounded-full transition-all duration-500 ${

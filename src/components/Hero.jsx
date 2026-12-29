@@ -12,6 +12,8 @@ import {
   useSpring,
   useTransform,
 } from "framer-motion";
+import { FiDownload } from "react-icons/fi";
+import { CV } from "./CvButton";
 
 /* ----------------------------- data ----------------------------- */
 
@@ -106,13 +108,14 @@ function Counter({ to, suffix }) {
   );
 }
 
-function Magnetic({ children, className = "", href }) {
+function Magnetic({ children, className = "", href, download }) {
   const x = useSpring(useMotionValue(0), { stiffness: 220, damping: 14 });
   const y = useSpring(useMotionValue(0), { stiffness: 220, damping: 14 });
 
   return (
     <motion.a
       href={href}
+      download={download}
       style={{ x, y }}
       onMouseMove={(e) => {
         const r = e.currentTarget.getBoundingClientRect();
@@ -147,6 +150,38 @@ function GlassChip({ children, className = "", style, delay = 0 }) {
         {children}
       </motion.div>
     </motion.div>
+  );
+}
+
+/* spinning "available for work" badge; `id` keeps the SVG path unique */
+function ContactBadge({ id, className = "", style }) {
+  return (
+    <motion.a
+      href="#contact"
+      aria-label="Contact me"
+      style={style}
+      className={`group absolute h-28 w-28 items-center justify-center rounded-full border border-primary/30 bg-card/70 shadow-2xl backdrop-blur-xl ${className}`}
+    >
+      <motion.svg
+        viewBox="0 0 100 100"
+        className="absolute inset-0 h-full w-full"
+        animate={{ rotate: 360 }}
+        transition={{ duration: 16, repeat: Infinity, ease: "linear" }}
+      >
+        <defs>
+          <path id={id} d="M50,50 m-37,0 a37,37 0 1,1 74,0 a37,37 0 1,1 -74,0" />
+        </defs>
+        {/* textLength = the circle's circumference, so the text never overlaps */}
+        <text fontSize="8" fontWeight="700" className="fill-heading">
+          <textPath href={`#${id}`} textLength="228" lengthAdjust="spacing">
+            AVAILABLE FOR WORK • LET&apos;S TALK •
+          </textPath>
+        </text>
+      </motion.svg>
+      <span className="flex h-11 w-11 items-center justify-center rounded-full bg-primary text-xl text-on-primary transition-transform duration-300 group-hover:rotate-45 group-hover:scale-110">
+        ↗
+      </span>
+    </motion.a>
   );
 }
 
@@ -254,7 +289,7 @@ export default function Hero() {
       <div className="relative mx-auto w-full max-w-7xl flex-1">
         <motion.div
           style={{ y: stageY, scale: stageScale, perspective: 1300 }}
-          className="relative mx-auto h-[58svh] min-h-[420px] w-full max-w-6xl sm:h-[68vh] sm:min-h-[460px] lg:h-[78vh] lg:max-h-[820px]"
+          className="relative mx-auto h-[58svh] min-h-[420px] w-full max-w-6xl sm:h-[68vh] sm:min-h-[460px] lg:h-[calc(100svh-236px)] lg:max-h-[820px]"
         >
           {/* far glow */}
           <motion.div
@@ -282,7 +317,7 @@ export default function Hero() {
                 animate={{ rotateZ: 360 }}
                 transition={{ duration: 28, repeat: Infinity, ease: "linear" }}
                 style={{ rotateX: 72 }}
-                className="h-[min(84vw,640px)] w-[min(84vw,640px)] rounded-full border border-primary/40 [box-shadow:0_0_60px_-10px_var(--primary),inset_0_0_60px_-20px_var(--primary)]"
+                className="h-[min(84vw,640px)] w-[min(84vw,640px)] lg:h-[min(48vw,640px)] lg:w-[min(48vw,640px)] rounded-full border border-primary/40 [box-shadow:0_0_60px_-10px_var(--primary),inset_0_0_60px_-20px_var(--primary)]"
               >
                 <span className="absolute -top-1.5 left-1/2 h-3 w-3 -translate-x-1/2 rounded-full bg-primary shadow-[0_0_24px_6px_var(--primary)]" />
               </motion.div>
@@ -323,7 +358,7 @@ export default function Hero() {
                 animate={{ rotateZ: 360 }}
                 transition={{ duration: 28, repeat: Infinity, ease: "linear" }}
                 style={{ rotateX: 72 }}
-                className="h-[min(84vw,640px)] w-[min(84vw,640px)] rounded-full border-2 border-primary/70"
+                className="h-[min(84vw,640px)] w-[min(84vw,640px)] lg:h-[min(48vw,640px)] lg:w-[min(48vw,640px)] rounded-full border-2 border-primary/70"
               >
                 <span className="absolute -top-1.5 left-1/2 h-3 w-3 -translate-x-1/2 rounded-full bg-primary shadow-[0_0_24px_6px_var(--primary)]" />
               </motion.div>
@@ -335,51 +370,33 @@ export default function Hero() {
             style={dFront}
             className="pointer-events-none absolute inset-x-0 bottom-[2%] z-30 flex justify-center sm:bottom-[4%]"
           >
-            <h2 className="select-none whitespace-nowrap text-[clamp(2.5rem,14vw,14rem)] font-black leading-none tracking-[-0.06em] text-transparent [-webkit-text-stroke:1.5px_var(--primary)] sm:[-webkit-text-stroke:2px_var(--primary)] [text-shadow:0_0_80px_color-mix(in_srgb,var(--primary)_35%,transparent)]">
+            <h2 className="select-none whitespace-nowrap text-[clamp(2.5rem,14vw,14rem)] lg:text-[clamp(6rem,10vw,9.25rem)] font-black leading-none tracking-[-0.06em] text-transparent [-webkit-text-stroke:1.5px_var(--primary)] sm:[-webkit-text-stroke:2px_var(--primary)] [text-shadow:0_0_80px_color-mix(in_srgb,var(--primary)_35%,transparent)]">
               <TypedWord text="DESIGNER" typed={typedFront} keepCursor />
             </h2>
           </motion.div>
 
           {/* floating glass chips at different depths */}
           <GlassChip style={dChipA} className="left-0 top-[20%] sm:left-[3%] sm:top-[26%]">
-            <span className="flex h-6 w-6 items-center justify-center rounded-md bg-primary text-xs text-white sm:h-8 sm:w-8 sm:rounded-lg sm:text-base">✎</span>
+            <span className="flex h-6 w-6 max-[359px]:hidden items-center justify-center rounded-md bg-primary text-xs text-on-primary sm:h-8 sm:w-8 sm:rounded-lg sm:text-base">✎</span>
             UI / UX Design
           </GlassChip>
 
           <GlassChip style={dChipB} delay={0.4} className="right-0 top-[40%] sm:right-[2%] sm:top-[38%]">
-            <span className="flex h-6 w-6 items-center justify-center rounded-md bg-primary/15 text-xs text-primary sm:h-8 sm:w-8 sm:rounded-lg sm:text-base">◆</span>
+            <span className="flex h-6 w-6 max-[359px]:hidden items-center justify-center rounded-md bg-primary/15 text-xs text-primary sm:h-8 sm:w-8 sm:rounded-lg sm:text-base">◆</span>
             Brand Identity
           </GlassChip>
 
-          <GlassChip style={dChipC} delay={0.8} className="left-[10%] bottom-[30%] hidden lg:block">
-            <span className="flex h-6 w-6 items-center justify-center rounded-md bg-primary/15 text-xs text-primary sm:h-8 sm:w-8 sm:rounded-lg sm:text-base">✳</span>
+          <GlassChip style={dChipC} delay={0.8} className="left-[16%] top-[47%] hidden lg:block">
+            <span className="flex h-6 w-6 max-[359px]:hidden items-center justify-center rounded-md bg-primary/15 text-xs text-primary sm:h-8 sm:w-8 sm:rounded-lg sm:text-base">✳</span>
             Motion
           </GlassChip>
 
-          {/* spinning contact badge */}
-          <motion.a
-            href="#contact"
-            aria-label="Contact me"
+          {/* contact badge (tablet; on desktop it sits next to the buttons) */}
+          <ContactBadge
+            id="badge-tablet"
             style={dChipA}
-            className="group absolute bottom-[14%] right-[4%] z-40 hidden h-32 w-32 items-center justify-center rounded-full border border-primary/30 bg-card/70 shadow-2xl backdrop-blur-xl md:flex"
-          >
-            <motion.svg
-              viewBox="0 0 100 100"
-              className="absolute inset-0 h-full w-full"
-              animate={{ rotate: 360 }}
-              transition={{ duration: 16, repeat: Infinity, ease: "linear" }}
-            >
-              <defs>
-                <path id="circ" d="M50,50 m-37,0 a37,37 0 1,1 74,0 a37,37 0 1,1 -74,0" />
-              </defs>
-              <text fontSize="8.4" fontWeight="700" letterSpacing="3.2" className="fill-heading">
-                <textPath href="#circ">AVAILABLE FOR WORK • LET&apos;S TALK •</textPath>
-              </text>
-            </motion.svg>
-            <span className="flex h-12 w-12 items-center justify-center rounded-full bg-primary text-xl text-white transition-transform duration-300 group-hover:rotate-45 group-hover:scale-110">
-              ↗
-            </span>
-          </motion.a>
+            className="bottom-[30%] right-[4%] z-40 hidden md:flex lg:hidden"
+          />
         </motion.div>
 
         {/* ---------- side info (absolute on lg, stacked on mobile) ---------- */}
@@ -391,11 +408,12 @@ export default function Hero() {
             initial={{ opacity: 0, x: -40 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 1, delay: 1, ease }}
-            className="order-1 mx-auto max-w-sm text-center lg:absolute lg:-top-[34vh] lg:left-0 lg:mx-0 lg:max-w-xs lg:text-left"
+            className="order-1 mx-auto max-w-sm text-center lg:absolute lg:bottom-full lg:left-0 lg:mx-0 lg:mb-6 lg:w-60 lg:max-w-none xl:w-72 lg:text-left"
           >
             <p className="flex items-center justify-center gap-3 text-[11px] lg:justify-start font-bold uppercase tracking-[4px] text-paragraph/70">
               <span className="h-px w-8 bg-primary" />
               Hello, I&apos;m
+              <span className="h-px w-8 bg-primary lg:hidden" />
             </p>
 
             <div className="mt-4 flex min-h-9 items-center justify-center text-lg font-bold sm:text-xl lg:justify-start">
@@ -425,11 +443,11 @@ export default function Hero() {
             initial={{ opacity: 0, x: 40 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 1, delay: 1.1, ease }}
-            className="order-3 grid grid-cols-3 gap-4 border-t border-line pt-6 text-center lg:absolute lg:-top-[30vh] lg:right-0 lg:flex lg:flex-col lg:gap-6 lg:border-0 lg:pt-0 lg:text-right"
+            className="order-3 grid grid-cols-3 gap-4 border-t border-line pt-6 text-center lg:absolute lg:bottom-full lg:right-0 lg:mb-6 lg:flex lg:flex-col lg:gap-4 lg:border-0 lg:pt-0 lg:text-right"
           >
             {stats.map((s) => (
               <div key={s.label}>
-                <p className="text-3xl font-black tracking-tight text-heading sm:text-5xl">
+                <p className="text-3xl font-black tracking-tight text-heading sm:text-5xl lg:text-4xl">
                   <Counter to={s.to} suffix={s.suffix} />
                 </p>
                 <p className="mt-1 text-[10px] font-bold uppercase tracking-[2px] text-paragraph/60">
@@ -444,25 +462,32 @@ export default function Hero() {
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 1, delay: 1.3, ease }}
-            className="order-2 flex flex-col items-stretch gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:justify-center sm:gap-4 lg:py-6"
+            className="order-2 flex items-stretch gap-2.5 sm:flex-wrap sm:items-center sm:justify-center sm:gap-4 lg:relative lg:py-6"
           >
             <Magnetic
               href="#projects"
-              className="group relative inline-flex items-center justify-center gap-4 overflow-hidden rounded-full bg-primary px-6 py-4 text-sm sm:px-8 sm:py-5 font-bold text-on-primary shadow-2xl shadow-primary/30 transition-colors hover:bg-primary-hover"
+              className="group relative inline-flex flex-1 items-center justify-center gap-2 overflow-hidden whitespace-nowrap rounded-full bg-primary px-3 py-3 text-[13px] sm:flex-none sm:gap-4 sm:px-8 sm:py-5 sm:text-sm font-bold text-on-primary shadow-2xl shadow-primary/30 transition-colors hover:bg-primary-hover"
             >
               <span className="absolute inset-0 -translate-x-full bg-white/20 transition-transform duration-500 group-hover:translate-x-0" />
               <span className="relative">Explore My Work</span>
-              <span className="relative flex h-7 w-7 items-center justify-center rounded-full bg-on-primary/15 transition-transform duration-300 group-hover:rotate-45">
+              <span className="relative flex h-6 w-6 max-[359px]:hidden sm:h-7 sm:w-7 items-center justify-center rounded-full bg-on-primary/15 transition-transform duration-300 group-hover:rotate-45">
                 ↗
               </span>
             </Magnetic>
 
             <Magnetic
-              href="#contact"
-              className="inline-flex items-center justify-center gap-2 rounded-full border border-primary/50 bg-card px-6 py-4 text-sm sm:px-8 sm:py-5 font-semibold text-heading transition-colors hover:border-primary hover:text-primary"
+              href={CV.href}
+              download={CV.fileName}
+              className="inline-flex min-h-12 flex-1 items-center justify-center gap-2 whitespace-nowrap rounded-full border border-primary/50 bg-card px-3 py-3 text-[13px] sm:flex-none sm:px-8 sm:py-5 sm:text-sm font-semibold text-heading transition-colors hover:border-primary hover:text-primary"
             >
-              Let&apos;s Talk →
+              Download CV
+              <FiDownload size={16} aria-hidden />
             </Magnetic>
+
+            <ContactBadge
+              id="badge-desktop"
+              className="right-0 top-1/2 hidden -translate-y-1/2 lg:flex"
+            />
           </motion.div>
         </div>
       </div>

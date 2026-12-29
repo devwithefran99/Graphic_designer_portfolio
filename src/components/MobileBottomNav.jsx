@@ -11,12 +11,13 @@ import {
 } from "framer-motion";
 import {
   FaBehance,
-  FaDribbble,
   FaFacebookF,
   FaInstagram,
   FaLinkedinIn,
+  FaPinterestP,
   FaWhatsapp,
 } from "react-icons/fa6";
+import { SOCIAL_LINKS } from "@/data/socials";
 
 /* ------------------------------------------------------------------ */
 /*  Config — edit these values, the UI updates automatically           */
@@ -24,11 +25,11 @@ import {
 /* ------------------------------------------------------------------ */
 
 const DEFAULT_ITEMS = [
-  { name: "WhatsApp", icon: "whatsapp", href: "https://wa.me/8801000000000" },
-  { name: "Facebook", icon: "facebook", href: "https://facebook.com" },
-  { name: "LinkedIn", icon: "linkedin", href: "https://linkedin.com" },
-  { name: "Behance", icon: "behance", href: "https://behance.net" },
-  
+  { name: "WhatsApp", icon: "whatsapp", href: SOCIAL_LINKS.whatsapp },
+  { name: "Facebook", icon: "facebook", href: SOCIAL_LINKS.facebook },
+  { name: "LinkedIn", icon: "linkedin", href: SOCIAL_LINKS.linkedin },
+  { name: "Behance", icon: "behance", href: SOCIAL_LINKS.behance },
+  { name: "Pinterest", icon: "pinterest", href: SOCIAL_LINKS.pinterest },
 ];
 
 const ICONS = {
@@ -37,7 +38,7 @@ const ICONS = {
   linkedin: FaLinkedinIn,
   behance: FaBehance,
   instagram: FaInstagram,
-  dribbble: FaDribbble,
+  pinterest: FaPinterestP,
 };
 
 const ease = [0.22, 1, 0.36, 1];
@@ -150,7 +151,7 @@ export default function MobileBottomNav({ items = DEFAULT_ITEMS }) {
     >
       <div
         ref={ref}
-        className="pointer-events-auto relative mx-3 mb-3 w-full max-w-[460px]"
+        className="pointer-events-auto relative mx-4 mb-3 w-full max-w-[460px]"
         style={{ height: BAR_H }}
       >
         {/* bar with the moving cut-out */}
